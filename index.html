@@ -1,1655 +1,1063 @@
 <!DOCTYPE html>
 <html lang="id" class="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Niellstore - Pusat Produk Digital & Panel Mod Otomatis 24 Jam</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Rajdhani -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Rajdhani', 'sans-serif'],
-                    },
-                    colors: {
-                        navy: {
-                            950: '#040814',
-                            900: '#070e23',
-                            800: '#0c1738',
-                            700: '#13224f',
-                            600: '#1d3273',
-                        },
-                        electric: {
-                            400: '#60a5fa',
-                            500: '#3b82f6',
-                            600: '#2563eb',
-                            700: '#1d4ed8',
-                        }
-                    },
-                    animation: {
-                        'marquee': 'marquee 26s linear infinite',
-                    },
-                    keyframes: {
-                        marquee: {
-                            '0%': { transform: 'translateX(100%)' },
-                            '100%': { transform: 'translateX(-100%)' },
-                        }
-                    }
-                }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Niellstore — Digital Key & License Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#060c1a',
+              900: '#0a1328',
+              850: '#0e1a36',
+              800: '#132244',
+              700: '#1d3261',
+            },
+            electric: {
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
             }
+          }
         }
-    </script>
-
-    <style>
-        body {
-            background-color: #040814;
-            color: #f8fafc;
-            overflow-x: hidden;
-            -webkit-tap-highlight-color: transparent;
-        }
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #040814; }
-        ::-webkit-scrollbar-thumb { background: #1d3273; border-radius: 9999px; }
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-        .card-glow {
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-            border: 1px solid rgba(59, 130, 246, 0.18);
-            background: linear-gradient(180deg, #0c1738 0%, #070e23 100%);
-        }
-        .card-glow:hover {
-            transform: translateY(-4px);
-            border-color: rgba(59, 130, 246, 0.7);
-            box-shadow: 0 12px 28px -6px rgba(37, 99, 235, 0.35);
-        }
-
-        .glass-header {
-            background: rgba(4, 8, 20, 0.88);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border-bottom: 1px solid rgba(59, 130, 246, 0.16);
-        }
-
-        .marquee-container:hover .animate-marquee {
-            animation-play-state: paused;
-        }
-    </style>
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #060c1a;
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeAnim 28s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+    @keyframes marqueeAnim {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-electric-600 selection:text-white">
+<body class="min-h-screen flex flex-col selection:bg-electric-500 selection:text-white">
 
-    <!-- ==================== STICKY HEADER ==================== -->
-    <header class="sticky top-0 z-40 glass-header">
-        <div class="max-w-6xl mx-auto px-3.5 sm:px-6 h-16 flex items-center justify-between gap-2">
-            <!-- Brand Logo -->
-            <a href="#" onclick="switchView('store'); return false;" class="flex items-center gap-2.5 group shrink-0">
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-electric-500 to-electric-700 flex items-center justify-center shadow-lg shadow-electric-600/30 group-hover:scale-105 transition-transform">
-                    <i data-lucide="zap" class="w-5 h-5 text-white fill-white"></i>
-                </div>
-                <span id="headerBrandName" class="font-display font-extrabold text-xl sm:text-2xl tracking-wider text-white uppercase">
-                    NIELL<span class="text-electric-500">STORE</span>
-                </span>
-            </a>
+  <!-- Toast Notifikasi Pembelian -->
+  <div id="toastContainer" class="fixed bottom-4 left-4 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
 
-            <!-- Right Actions -->
-            <div class="flex items-center gap-1.5 sm:gap-2.5">
-                <!-- Reset Key Button -->
-                <button onclick="openResetKeyModal()" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-600 text-xs font-semibold text-cyan-300 transition-all" title="Reset Key / HWID Mandiri">
-                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-                    <span class="hidden md:inline">Reset Key</span>
-                </button>
-
-                <!-- Admin Panel Trigger Button -->
-                <button id="btnAdminToggle" onclick="toggleAdminView()" class="hidden items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 hover:bg-amber-500/25 text-xs font-bold transition-all">
-                    <i data-lucide="shield-check" class="w-4 h-4"></i>
-                    <span id="adminBtnLabel">Panel Admin</span>
-                </button>
-
-                <!-- Auth State: Logged Out -->
-                <div id="authLoggedOut" class="flex items-center gap-1.5 sm:gap-2">
-                    <button onclick="openAuthModal('login')" class="px-3 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-900 text-xs font-extrabold flex items-center gap-2 shadow-md transition-all active:scale-95">
-                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
-                            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
-                            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
-                            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
-                            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
-                        </svg>
-                        <span>Masuk Google</span>
-                    </button>
-                </div>
-
-                <!-- Auth State: Logged In -->
-                <div id="authLoggedIn" class="hidden items-center gap-2">
-                    <button onclick="openOrdersModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-600 text-xs font-semibold text-electric-400 transition-all">
-                        <i data-lucide="key-round" class="w-4 h-4"></i>
-                        <span class="hidden sm:inline">Pesanan Saya</span>
-                        <span id="userOrderBadge" class="px-1.5 py-0.2 rounded-full bg-electric-600 text-white text-[10px] font-bold">0</span>
-                    </button>
-
-                    <div class="relative">
-                        <button onclick="toggleProfileDropdown()" class="flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-full bg-navy-800 border border-navy-600 hover:border-electric-500 transition-all">
-                            <img id="userAvatar" src="https://placehold.co/64x64/1d3273/ffffff?text=U" alt="Avatar" class="w-7 h-7 rounded-full object-cover">
-                            <span id="userDisplayName" class="text-xs font-semibold text-white max-w-[75px] truncate hidden sm:inline">User</span>
-                            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400"></i>
-                        </button>
-
-                        <div id="profileDropdown" class="hidden absolute right-0 mt-2 w-56 rounded-2xl bg-navy-900 border border-navy-700 shadow-2xl py-2 z-50">
-                            <div class="px-4 py-2 border-b border-navy-800">
-                                <p id="dropdownName" class="text-xs font-bold text-white truncate">Pengguna</p>
-                                <p id="dropdownEmail" class="text-[11px] text-slate-400 truncate">email@gmail.com</p>
-                            </div>
-                            <button onclick="openOrdersModal(); toggleProfileDropdown()" class="w-full px-4 py-2.5 text-left text-xs text-slate-200 hover:bg-navy-800 flex items-center gap-2">
-                                <i data-lucide="shopping-bag" class="w-4 h-4 text-electric-400"></i> Pesanan & Lisensi Saya
-                            </button>
-                            <button onclick="openResetKeyModal(); toggleProfileDropdown()" class="w-full px-4 py-2.5 text-left text-xs text-cyan-300 hover:bg-navy-800 flex items-center gap-2">
-                                <i data-lucide="rotate-ccw" class="w-4 h-4 text-cyan-400"></i> Reset HWID / Key
-                            </button>
-                            <button onclick="toggleAdminView(); toggleProfileDropdown()" class="w-full px-4 py-2.5 text-left text-xs text-amber-300 hover:bg-navy-800 flex items-center gap-2">
-                                <i data-lucide="layout-dashboard" class="w-4 h-4 text-amber-400"></i> Panel Admin
-                            </button>
-                            <div class="border-t border-navy-800 my-1"></div>
-                            <button onclick="handleLogout()" class="w-full px-4 py-2 text-left text-xs text-rose-400 hover:bg-navy-800 flex items-center gap-2">
-                                <i data-lucide="log-out" class="w-4 h-4"></i> Keluar Akun
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-navy-950/90 backdrop-blur-md border-b border-navy-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchView('store')">
+        <div id="navLogoBox" class="w-9 h-9 rounded-xl bg-gradient-to-br from-electric-400 to-blue-700 flex items-center justify-center font-extrabold text-white shadow-lg shadow-electric-500/25 overflow-hidden">
+          N
         </div>
-    </header>
+        <div>
+          <span id="navStoreName" class="font-extrabold text-lg tracking-tight text-white">Niellstore</span>
+          <span class="hidden sm:inline-block ml-2 text-[11px] px-2 py-0.5 rounded-full bg-electric-500/15 text-electric-400 border border-electric-500/30 font-semibold">
+            Manual Instant Key
+          </span>
+        </div>
+      </div>
 
-    <!-- ==================== STOREFRONT VIEW ==================== -->
-    <main id="storeView" class="flex-1 max-w-6xl w-full mx-auto px-3.5 sm:px-6 pt-4 pb-16 space-y-5">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button onclick="switchView('orders')" class="relative px-3 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 border border-navy-800 text-xs sm:text-sm font-semibold text-slate-200 transition flex items-center gap-1.5">
+          <span>Pesanan Saya</span>
+          <span id="orderBadgeCount" class="px-1.5 py-0.5 text-[11px] rounded-full bg-electric-500 text-white font-bold">0</span>
+        </button>
 
-        <!-- 1. HERO BANNER CAROUSEL -->
-        <section class="relative rounded-2xl overflow-hidden border border-electric-500/30 shadow-2xl shadow-electric-900/40 bg-navy-900">
-            <div id="carouselTrack" class="flex transition-transform duration-500 ease-out">
-                <!-- Slide 1 -->
-                <div class="w-full shrink-0 relative bg-gradient-to-r from-[#061232] via-[#0c235c] to-[#08173d] p-5 sm:p-8 md:p-10 flex flex-col sm:flex-row items-center justify-between gap-6">
-                    <div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: radial-gradient(#3b82f6 1px, transparent 1px); background-size: 18px 18px;"></div>
-                    <div class="relative z-10 space-y-2.5 text-center sm:text-left max-w-lg">
-                        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold uppercase tracking-wider">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> AUTO-GENERATE KEY 24 JAM
-                        </div>
-                        <h1 class="font-display font-extrabold text-2xl sm:text-4xl text-white leading-tight tracking-wide">
-                            NIELLSTORE <span class="text-electric-400">DRIP CLIENT</span> & VIP MODS
-                        </h1>
-                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                            Terhubung langsung dengan server pusat. Bayar via QRIS / E-Wallet, kode lisensi langsung dibuat otomatis dalam 1 detik tanpa antre!
-                        </p>
-                        <div class="pt-1 flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
-                            <button onclick="scrollToProducts()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-electric-600 to-blue-500 hover:from-electric-500 hover:to-blue-400 text-white text-xs sm:text-sm font-extrabold tracking-wide shadow-lg shadow-electric-600/40 flex items-center gap-2 transition-all active:scale-95">
-                                BELI SEKARANG <i data-lucide="chevron-right" class="w-4 h-4"></i>
-                            </button>
-                            <button onclick="openResetKeyModal()" class="px-4 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-600 text-cyan-300 text-xs font-bold flex items-center gap-1.5 transition-all">
-                                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Key
-                            </button>
-                        </div>
-                    </div>
-                    <div class="relative z-10 shrink-0 hidden sm:flex items-center justify-center">
-                        <div class="w-36 h-36 md:w-44 md:h-44 rounded-3xl bg-gradient-to-br from-electric-500/30 to-navy-950 border border-electric-400/40 flex flex-col items-center justify-center p-4 shadow-2xl rotate-3">
-                            <span class="font-display font-black text-4xl md:text-5xl text-white tracking-tighter">API</span>
-                            <span class="text-[11px] font-bold text-electric-300 uppercase tracking-widest mt-1">INSTANT DELIVERY</span>
-                            <div class="mt-2 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-semibold">DRIP SERVER ACTIVE</div>
-                        </div>
-                    </div>
-                </div>
+        <div id="authArea" class="flex items-center gap-2"></div>
+      </div>
+    </div>
 
-                <!-- Slide 2 -->
-                <div class="w-full shrink-0 relative bg-gradient-to-r from-[#090d26] via-[#172554] to-[#0b132b] p-5 sm:p-8 md:p-10 flex flex-col sm:flex-row items-center justify-between gap-6">
-                    <div class="relative z-10 space-y-2.5 text-center sm:text-left max-w-lg">
-                        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/30 text-cyan-300 text-[11px] font-bold uppercase tracking-wider">
-                            <i data-lucide="cpu" class="w-3.5 h-3.5"></i> PHANTOM • AIMHACK • VELORA • BRMOD
-                        </div>
-                        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white leading-tight tracking-wide">
-                            FITUR <span class="text-cyan-400">AUTO RESET HWID</span> MANDIRI
-                        </h2>
-                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                            Ganti HP atau reset perangkat kapan saja langsung dari menu Reset Key tanpa perlu menunggu admin online.
-                        </p>
-                        <div class="pt-1">
-                            <button onclick="openResetKeyModal()" class="px-5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs sm:text-sm font-extrabold tracking-wide shadow-lg shadow-cyan-600/30 inline-flex items-center gap-2 transition-all">
-                                BUKA MENU RESET KEY <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="relative z-10 shrink-0 hidden sm:flex items-center justify-center">
-                        <div class="w-36 h-36 md:w-44 md:h-44 rounded-3xl bg-gradient-to-br from-cyan-500/25 to-navy-950 border border-cyan-400/40 flex flex-col items-center justify-center p-4 shadow-2xl -rotate-3">
-                            <i data-lucide="refresh-cw" class="w-12 h-12 text-cyan-400 mb-2"></i>
-                            <span class="font-display font-bold text-lg text-white">SELF RESET</span>
-                            <span class="text-[10px] text-slate-300">24/7 Otomatis</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <!-- Running Text Pengumuman -->
+    <div class="bg-navy-900/95 border-t border-navy-800/80 py-1.5 overflow-hidden">
+      <div id="marqueeText" class="marquee-track text-xs text-electric-400 font-medium">
+        <span class="mx-6">⚡ Selamat datang di Niellstore — Stok manual ready, pengiriman key instan setelah checkout!</span>
+        <span class="mx-6">📱 Admin WhatsApp: 085194336082 — Cek paket durasi sesuai kebutuhanmu.</span>
+        <span class="mx-6">⚡ Selamat datang di Niellstore — Stok manual ready, pengiriman key instan setelah checkout!</span>
+        <span class="mx-6">📱 Admin WhatsApp: 085194336082 — Cek paket durasi sesuai kebutuhanmu.</span>
+      </div>
+    </div>
+  </header>
 
-            <!-- Carousel Dots -->
-            <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-2 z-20">
-                <button onclick="goToSlide(0)" id="dot-0" class="w-6 h-2 rounded-full bg-electric-500 transition-all"></button>
-                <button onclick="goToSlide(1)" id="dot-1" class="w-2 h-2 rounded-full bg-slate-500/60 hover:bg-slate-400 transition-all"></button>
-            </div>
-        </section>
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-8">
 
-        <!-- 2. RUNNING TEXT (MARQUEE) -->
-        <div class="rounded-xl bg-navy-900/90 border border-navy-700/80 px-3 py-2.5 flex items-center gap-2.5 overflow-hidden shadow-inner marquee-container">
-            <span class="shrink-0 px-2 py-0.5 rounded-md bg-electric-600/25 border border-electric-500/40 text-electric-400 text-[10px] font-extrabold uppercase tracking-wider flex items-center gap-1">
-                <i data-lucide="megaphone" class="w-3 h-3"></i> LIVE
-            </span>
-            <div class="overflow-hidden whitespace-nowrap flex-1">
-                <p id="marqueeTextDisplay" class="inline-block animate-marquee text-xs sm:text-sm font-medium text-slate-200">
-                    Selamat Datang di Niellstore • Sistem Auto-Generate Key API Drip Aktif 24 Jam Nonstop • Beli Sekarang Key Langsung Keluar Otomatis 🚀
-                </p>
-            </div>
+    <!-- VIEW 1: STOREFRONT -->
+    <section id="viewStore" class="space-y-7">
+      <!-- Banner Carousel -->
+      <div class="relative rounded-2xl overflow-hidden border border-navy-800 bg-navy-900 shadow-2xl">
+        <div id="bannerSlides" class="relative h-48 sm:h-64 md:h-72 w-full"></div>
+        <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2 z-10" id="bannerDots"></div>
+      </div>
+
+      <!-- Search & Category Filter -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        <div class="relative w-full md:w-72">
+          <input
+            id="searchInput"
+            type="text"
+            oninput="renderProducts()"
+            placeholder="Cari produk atau paket..."
+            class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-navy-900 border border-navy-800 focus:border-electric-500 focus:outline-none text-sm text-white placeholder-slate-400"
+          />
+          <span class="absolute left-3 top-2.5 text-slate-400 text-sm">🔍</span>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+      <!-- Informasi Cara Beli, Bantuan FAQ, Syarat & Ketentuan -->
+      <div class="pt-4 border-t border-navy-800/90 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold text-white">Pusat Informasi & Bantuan</h2>
+            <p class="text-xs sm:text-sm text-slate-400">Panduan transaksi, pertanyaan umum, dan ketentuan layanan Niellstore.</p>
+          </div>
+          <a id="waDirectBtn" href="https://wa.me/6285194336082" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold transition shadow-lg shadow-emerald-600/20">
+            <span>💬 Chat Admin (085194336082)</span>
+          </a>
         </div>
 
-        <!-- 3. SEARCH BAR & CATEGORY PILLS -->
-        <section class="space-y-3.5">
-            <div class="flex items-center gap-2">
-                <div class="relative flex-1">
-                    <input
-                        type="text"
-                        id="searchInput"
-                        oninput="handleSearch()"
-                        placeholder="Cari DRIP APKMOD, Phantom, AIMHACK, Velora..."
-                        class="w-full h-12 pl-4 pr-10 rounded-xl bg-navy-900 border border-navy-700 focus:border-electric-500 focus:ring-2 focus:ring-electric-500/20 text-sm text-white placeholder-slate-400 outline-none transition-all"
-                    >
-                    <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white">
-                        <i data-lucide="x" class="w-4 h-4"></i>
-                    </button>
-                </div>
-                <button onclick="handleSearch()" class="h-12 w-12 sm:w-14 rounded-xl bg-electric-600 hover:bg-electric-500 text-white flex items-center justify-center shrink-0 shadow-lg shadow-electric-600/30 transition-all active:scale-95">
-                    <i data-lucide="search" class="w-5 h-5"></i>
-                </button>
-            </div>
-
-            <!-- Horizontal Category Pills -->
-            <div id="categoryPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-                <button onclick="filterCategory('SEMUA')" data-cat="SEMUA" class="cat-pill active shrink-0 px-4 py-2 rounded-xl text-xs font-extrabold tracking-wide uppercase transition-all bg-electric-600 text-white shadow-md shadow-electric-600/30">
-                    SEMUA
-                </button>
-                <button onclick="filterCategory('FREE FIRE')" data-cat="FREE FIRE" class="cat-pill shrink-0 px-4 py-2 rounded-xl text-xs font-bold tracking-wide uppercase transition-all bg-navy-900 text-slate-300 border border-navy-700 hover:border-electric-500/50">
-                    FREE FIRE
-                </button>
-                <button onclick="filterCategory('PUBG MOBILE')" data-cat="PUBG MOBILE" class="cat-pill shrink-0 px-4 py-2 rounded-xl text-xs font-bold tracking-wide uppercase transition-all bg-navy-900 text-slate-300 border border-navy-700 hover:border-electric-500/50">
-                    PUBG MOBILE
-                </button>
-                <button onclick="filterCategory('PROXY & VPN')" data-cat="PROXY & VPN" class="cat-pill shrink-0 px-4 py-2 rounded-xl text-xs font-bold tracking-wide uppercase transition-all bg-navy-900 text-slate-300 border border-navy-700 hover:border-electric-500/50">
-                    PROXY & VPN
-                </button>
-                <button onclick="filterCategory('ROOT TOOLS')" data-cat="ROOT TOOLS" class="cat-pill shrink-0 px-4 py-2 rounded-xl text-xs font-bold tracking-wide uppercase transition-all bg-navy-900 text-slate-300 border border-navy-700 hover:border-electric-500/50">
-                    ROOT TOOLS
-                </button>
-            </div>
-        </section>
-
-        <!-- 4. PRODUK POPULER SECTION -->
-        <section id="productsSection" class="space-y-4 pt-1">
-            <div class="flex items-center justify-between gap-2">
-                <div>
-                    <h2 class="font-display font-extrabold text-xl sm:text-2xl text-white tracking-wide uppercase flex items-center gap-2">
-                        KATALOG PRODUK VIP
-                        <span id="productCountBadge" class="text-xs font-sans font-bold px-2 py-0.5 rounded-full bg-navy-800 text-electric-400 border border-navy-700">12</span>
-                    </h2>
-                    <p class="text-[11px] sm:text-xs text-slate-400 uppercase tracking-wider mt-0.5">
-                        PENGIRIMAN LISENSI OTOMATIS VIA SERVER DRIP API
-                    </p>
-                </div>
-                <button onclick="filterCategory('SEMUA')" class="shrink-0 px-3 py-1.5 rounded-full bg-navy-800 hover:bg-navy-700 border border-navy-600 text-xs font-bold text-slate-200 flex items-center gap-1 transition-all">
-                    SEMUA <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-electric-400"></i>
-                </button>
-            </div>
-
-            <!-- Product Grid -->
-            <div id="productGrid" class="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5 sm:gap-4">
-                <!-- Products rendered via JS -->
-            </div>
-
-            <!-- Empty Search State -->
-            <div id="emptyProductState" class="hidden py-12 text-center space-y-3 rounded-2xl bg-navy-900/50 border border-navy-800">
-                <div class="w-12 h-12 rounded-2xl bg-navy-800 mx-auto flex items-center justify-center text-slate-400">
-                    <i data-lucide="package-search" class="w-6 h-6"></i>
-                </div>
-                <p class="text-sm font-semibold text-slate-300">Produk tidak ditemukan</p>
-                <button onclick="clearSearch(); filterCategory('SEMUA')" class="px-4 py-2 rounded-xl bg-electric-600 text-white text-xs font-bold">
-                    Reset Pencarian
-                </button>
-            </div>
-        </section>
-    </main>
-
-    <!-- ==================== ADMIN PANEL VIEW ==================== -->
-    <section id="adminView" class="hidden flex-1 max-w-6xl w-full mx-auto px-3.5 sm:px-6 pt-5 pb-20 space-y-6">
-        <!-- Admin Header -->
-        <div class="rounded-2xl bg-gradient-to-r from-navy-900 via-navy-800 to-navy-900 border border-electric-500/30 p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-2xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-400 shrink-0">
-                    <i data-lucide="cpu" class="w-6 h-6"></i>
-                </div>
-                <div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <h1 class="font-display font-extrabold text-xl sm:text-2xl text-white tracking-wide">PANEL ADMIN NIELLSTORE</h1>
-                        <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">DRIP API READY</span>
-                    </div>
-                    <p class="text-xs text-slate-400">Kelola jembatan API Drip, Variant ID produk otomatis, transaksi & export kode.</p>
-                </div>
-            </div>
-            <div class="flex items-center gap-2">
-                <button onclick="downloadFullHtml()" class="px-3.5 py-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-xs font-bold flex items-center gap-1.5 transition-all">
-                    <i data-lucide="download" class="w-4 h-4"></i> Download HTML
-                </button>
-                <button onclick="switchView('store')" class="px-4 py-2.5 rounded-xl bg-navy-700 hover:bg-navy-600 text-white text-xs font-bold flex items-center gap-2 border border-navy-600 transition-all">
-                    <i data-lucide="store" class="w-4 h-4 text-electric-400"></i> Lihat Toko
-                </button>
-            </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="setInfoTab('howto')" id="tab-howto" class="info-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-electric-500 text-white">
+            Cara Beli
+          </button>
+          <button onclick="setInfoTab('faq')" id="tab-faq" class="info-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 text-slate-300 border border-navy-800 hover:border-navy-700">
+            Bantuan & FAQ
+          </button>
+          <button onclick="setInfoTab('terms')" id="tab-terms" class="info-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 text-slate-300 border border-navy-800 hover:border-navy-700">
+            Syarat & Ketentuan
+          </button>
         </div>
 
-        <!-- Admin Navigation Tabs -->
-        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar border-b border-navy-800 pb-2">
-            <button onclick="switchAdminTab('api')" id="tab-api" class="admin-tab px-4 py-2 rounded-xl bg-electric-600 text-white text-xs font-bold flex items-center gap-2 shrink-0">
-                <i data-lucide="plug-zap" class="w-4 h-4"></i> Integrasi API Drip
-            </button>
-            <button onclick="switchAdminTab('products')" id="tab-products" class="admin-tab px-4 py-2 rounded-xl bg-navy-900 text-slate-300 border border-navy-700 text-xs font-bold flex items-center gap-2 shrink-0">
-                <i data-lucide="grid" class="w-4 h-4"></i> Kelola Produk & Variant ID
-            </button>
-            <button onclick="switchAdminTab('orders')" id="tab-orders" class="admin-tab px-4 py-2 rounded-xl bg-navy-900 text-slate-300 border border-navy-700 text-xs font-bold flex items-center gap-2 shrink-0">
-                <i data-lucide="receipt" class="w-4 h-4"></i> Riwayat Transaksi
-            </button>
-            <button onclick="switchAdminTab('settings')" id="tab-settings" class="admin-tab px-4 py-2 rounded-xl bg-navy-900 text-slate-300 border border-navy-700 text-xs font-bold flex items-center gap-2 shrink-0">
-                <i data-lucide="settings" class="w-4 h-4"></i> Pengaturan Toko
-            </button>
-        </div>
-
-        <!-- TAB 1: INTEGRASI API DRIP -->
-        <div id="adminPanel-api" class="space-y-4">
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-                <!-- Left: Webhook Configuration -->
-                <div class="lg:col-span-2 rounded-2xl bg-navy-900 border border-navy-700 p-5 space-y-4">
-                    <div class="flex items-center justify-between">
-                        <h3 class="font-bold text-base text-white flex items-center gap-2">
-                            <i data-lucide="link" class="w-4 h-4 text-electric-400"></i> Koneksi Google Apps Script Bridge
-                        </h3>
-                        <span class="px-2.5 py-1 rounded-lg bg-purple-500/20 border border-purple-400/30 text-purple-300 font-mono text-[11px]">
-                            Token: c30754...7b393
-                        </span>
-                    </div>
-
-                    <p class="text-xs text-slate-400 leading-relaxed">
-                        Tempelkan <strong>URL Web App Google Apps Script</strong> di bawah ini agar saat pembeli selesai membayar, website otomatis meminta key baru ke <code class="text-electric-400">dripclientofficial.shop/api/v1</code> tanpa harus stok manual.
-                    </p>
-
-                    <div class="space-y-2">
-                        <label class="block text-xs font-bold text-slate-300">URL Google Apps Script Web App (/exec)</label>
-                        <div class="flex flex-col sm:flex-row gap-2">
-                            <input
-                                type="url"
-                                id="appsScriptUrlInput"
-                                placeholder="https://script.google.com/macros/s/AKfycb.../exec"
-                                class="flex-1 h-11 px-3.5 rounded-xl bg-navy-950 border border-navy-700 text-xs text-white font-mono outline-none focus:border-electric-500"
-                            >
-                            <button onclick="saveApiConfig()" class="px-5 h-11 rounded-xl bg-electric-600 hover:bg-electric-500 text-white text-xs font-extrabold shrink-0 shadow-lg shadow-electric-600/30">
-                                Simpan URL
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Demo Simulation Toggle -->
-                    <div class="p-3.5 rounded-xl bg-navy-950/80 border border-navy-800 flex items-center justify-between gap-3">
-                        <div>
-                            <p class="text-xs font-bold text-white">Mode Simulasi API (Jika URL Apps Script belum diisi)</p>
-                            <p class="text-[11px] text-slate-400">Otomatis menghasilkan contoh format key Drip saat testing checkout.</p>
-                        </div>
-                        <label class="relative inline-flex items-center cursor-pointer shrink-0">
-                            <input type="checkbox" id="apiDemoModeToggle" onchange="toggleApiDemoMode()" checked class="sr-only peer">
-                            <div class="w-11 h-6 bg-navy-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
-                        </label>
-                    </div>
-
-                    <!-- Test Connection Button -->
-                    <div class="pt-1 flex flex-wrap items-center gap-3">
-                        <button onclick="testDripApiConnection()" id="btnTestDripApi" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold flex items-center gap-2 shadow-lg shadow-emerald-600/20 transition-all">
-                            <i data-lucide="activity" class="w-4 h-4"></i> Test Koneksi & Cek Saldo / Variant ID Drip
-                        </button>
-                    </div>
-
-                    <!-- API Response Console -->
-                    <div id="apiTestOutputBox" class="hidden rounded-xl bg-navy-950 border border-navy-700 p-3.5 space-y-2">
-                        <p class="text-[11px] font-bold text-emerald-400 uppercase">Respons Server Drip API:</p>
-                        <pre id="apiTestOutputText" class="text-[11px] font-mono text-slate-300 overflow-x-auto max-h-48 whitespace-pre-wrap"></pre>
-                    </div>
-                </div>
-
-                <!-- Right: Quick Guide Card -->
-                <div class="rounded-2xl bg-navy-900 border border-navy-700 p-5 space-y-3">
-                    <h4 class="font-bold text-sm text-white flex items-center gap-2">
-                        <i data-lucide="book-open" class="w-4 h-4 text-amber-400"></i> Panduan Cepat
-                    </h4>
-                    <ol class="text-xs text-slate-400 space-y-2.5 list-decimal list-inside leading-relaxed">
-                        <li>Salin kode <strong>Code.gs</strong> yang sudah berisi token API kamu ke <span class="text-white">script.google.com</span>.</li>
-                        <li>Klik <strong>Deploy → Web App</strong> (Akses: <em>Anyone</em>), lalu tempel URL-nya di samping kiri.</li>
-                        <li>Klik <strong>Test Koneksi</strong> untuk melihat daftar <code class="text-cyan-300">variant_id</code> dari akun Drip kamu.</li>
-                        <li>Masukkan <code class="text-cyan-300">variant_id</code> yang sesuai pada tab <strong>Kelola Produk</strong>.</li>
-                    </ol>
-                </div>
-            </div>
-        </div>
-
-        <!-- TAB 2: KELOLA PRODUK & VARIANT ID -->
-        <div id="adminPanel-products" class="hidden space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                    <h3 class="font-bold text-base text-white">Daftar Produk & Mapping Variant ID</h3>
-                    <p class="text-xs text-slate-400">Atur apakah paket menggunakan Auto API Drip (Variant ID) atau Stok Manual.</p>
-                </div>
-                <button onclick="openProductFormModal()" class="px-4 py-2.5 rounded-xl bg-electric-600 hover:bg-electric-500 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-lg shadow-electric-600/30">
-                    <i data-lucide="plus" class="w-4 h-4"></i> Tambah Produk Baru
-                </button>
-            </div>
-
-            <div class="rounded-2xl bg-navy-900 border border-navy-700 overflow-hidden">
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse">
-                        <thead>
-                            <tr class="border-b border-navy-800 bg-navy-950/60 text-[11px] font-bold uppercase text-slate-400">
-                                <th class="py-3 px-4">Produk</th>
-                                <th class="py-3 px-4">Kategori</th>
-                                <th class="py-3 px-4">Mode Pengiriman</th>
-                                <th class="py-3 px-4">Variant ID (1D / 7D / 30D)</th>
-                                <th class="py-3 px-4">Harga Mulai</th>
-                                <th class="py-3 px-4 text-right">Aksi</th>
-                            </tr>
-                        </thead>
-                        <tbody id="adminProductTableBody" class="divide-y divide-navy-800 text-xs">
-                            <!-- Rendered via JS -->
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-
-        <!-- TAB 3: RIWAYAT TRANSAKSI -->
-        <div id="adminPanel-orders" class="hidden space-y-4">
-            <h3 class="font-bold text-base text-white">Riwayat Transaksi & Pengiriman Key Otomatis</h3>
-            <div class="rounded-2xl bg-navy-900 border border-navy-700 overflow-hidden">
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse">
-                        <thead>
-                            <tr class="border-b border-navy-800 bg-navy-950/60 text-[11px] font-bold uppercase text-slate-400">
-                                <th class="py-3 px-4">Invoice</th>
-                                <th class="py-3 px-4">Pembeli</th>
-                                <th class="py-3 px-4">Produk & Paket</th>
-                                <th class="py-3 px-4">Total</th>
-                                <th class="py-3 px-4">Sumber Key</th>
-                                <th class="py-3 px-4">Key Terkirim</th>
-                            </tr>
-                        </thead>
-                        <tbody id="adminOrdersTableBody" class="divide-y divide-navy-800 text-xs">
-                            <!-- Rendered via JS -->
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-
-        <!-- TAB 4: PENGATURAN TOKO -->
-        <div id="adminPanel-settings" class="hidden">
-            <div class="max-w-xl rounded-2xl bg-navy-900 border border-navy-700 p-5 space-y-4">
-                <h3 class="font-bold text-base text-white">Konfigurasi Umum Toko</h3>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Nama Brand Toko</label>
-                    <input type="text" id="settingBrandName" value="NIELLSTORE" class="w-full h-11 px-3.5 rounded-xl bg-navy-950 border border-navy-700 text-sm text-white outline-none focus:border-electric-500">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Teks Running Text (Marquee)</label>
-                    <textarea id="settingMarqueeText" rows="2" class="w-full p-3.5 rounded-xl bg-navy-950 border border-navy-700 text-xs text-white outline-none focus:border-electric-500">Selamat Datang di Niellstore • Sistem Auto-Generate Key API Drip Aktif 24 Jam Nonstop • Beli Sekarang Key Langsung Keluar Otomatis 🚀</textarea>
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Email Admin Utama (Whitelist)</label>
-                    <input type="email" id="settingAdminEmail" placeholder="admin@niellstore.com" class="w-full h-11 px-3.5 rounded-xl bg-navy-950 border border-navy-700 text-sm text-white outline-none focus:border-electric-500">
-                </div>
-                <button onclick="saveStoreSettings()" class="w-full py-3 rounded-xl bg-electric-600 hover:bg-electric-500 text-white text-xs font-bold shadow-lg shadow-electric-600/30 transition-all">
-                    Simpan Pengaturan Toko
-                </button>
-            </div>
-        </div>
+        <div id="infoBox" class="rounded-2xl bg-navy-900/90 border border-navy-800 p-5 sm:p-6 text-sm text-slate-300 space-y-3"></div>
+      </div>
     </section>
 
-    <!-- ==================== FOOTER ==================== -->
-    <footer class="bg-navy-950 border-t border-navy-800/80 pt-10 pb-24 sm:pb-12 mt-auto">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
-            <div class="md:col-span-2 space-y-3">
-                <div class="flex items-center gap-2">
-                    <div class="w-8 h-8 rounded-lg bg-electric-600 flex items-center justify-center">
-                        <i data-lucide="zap" class="w-4 h-4 text-white fill-white"></i>
-                    </div>
-                    <span class="font-display font-extrabold text-xl text-white tracking-wider">NIELL<span class="text-electric-500">STORE</span></span>
-                </div>
-                <p class="text-xs text-slate-400 leading-relaxed max-w-md uppercase">
-                    NIELLSTORE ADALAH PUSAT PRODUK DIGITAL, PANEL, DAN TOOLS PREMIUM TERLENGKAP DENGAN INTEGRASI AUTO-GENERATE KEY API 24 JAM NONSTOP.
-                </p>
-            </div>
-
-            <div class="space-y-2.5">
-                <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-300">FITUR MANDIRI</h4>
-                <ul class="space-y-2 text-xs text-slate-400">
-                    <li><a href="#" onclick="openResetKeyModal(); return false;" class="hover:text-cyan-400 transition-colors">RESET KEY / HWID</a></li>
-                    <li><a href="#" onclick="openOrdersModal(); return false;" class="hover:text-electric-400 transition-colors">CEK RIWAYAT LISENSI</a></li>
-                </ul>
-            </div>
-
-            <div class="space-y-2.5">
-                <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-300">AKSES PENGELOLA</h4>
-                <ul class="space-y-2 text-xs text-slate-400">
-                    <li><a href="#" onclick="enableAdminDemo(); return false;" class="text-amber-400 hover:text-amber-300 font-bold transition-colors flex items-center gap-1.5"><i data-lucide="shield" class="w-3.5 h-3.5"></i> BUKA PANEL ADMIN</a></li>
-                </ul>
-            </div>
+    <!-- VIEW 2: ORDERS HISTORY -->
+    <section id="viewOrders" class="hidden space-y-5">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-xl font-bold text-white">Riwayat Pesanan & Key</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Semua key lisensi yang sudah dibeli tersimpan di sini.</p>
         </div>
+        <button onclick="switchView('store')" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 border border-navy-800 text-xs sm:text-sm font-semibold">
+          ← Kembali ke Toko
+        </button>
+      </div>
+      <div id="ordersList" class="space-y-4"></div>
+    </section>
 
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 mt-8 pt-6 border-t border-navy-900 text-center">
-            <p class="text-[11px] text-slate-500 tracking-wider uppercase">© 2026 NIELLSTORE. ALL RIGHTS RESERVED.</p>
+    <!-- VIEW 3: ADMIN PANEL -->
+    <section id="viewAdmin" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-navy-900 border border-navy-800 rounded-2xl p-4 sm:p-5">
+        <div>
+          <span class="text-[11px] uppercase tracking-wider font-bold text-electric-400">Admin Dashboard • Manual Stock</span>
+          <h2 class="text-xl font-extrabold text-white">Panel Admin Niellstore</h2>
         </div>
-    </footer>
-
-    <!-- ==================== MODAL 1: CHECKOUT & AUTO API KEY GENERATION ==================== -->
-    <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3.5 sm:p-4 bg-black/80 backdrop-blur-sm">
-        <div class="w-full max-w-md rounded-3xl bg-navy-900 border border-electric-500/30 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
-            <div class="p-4 sm:p-5 border-b border-navy-800 flex items-center justify-between bg-navy-950/60">
-                <div class="flex items-center gap-2">
-                    <span id="modalProductCategory" class="px-2.5 py-0.5 rounded-md bg-electric-600 text-white text-[10px] font-extrabold uppercase">FREE FIRE</span>
-                    <span id="modalFulfillmentBadge" class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">AUTO API DRIP</span>
-                </div>
-                <button onclick="closeCheckoutModal()" class="w-8 h-8 rounded-full bg-navy-800 hover:bg-navy-700 flex items-center justify-center text-slate-400 hover:text-white">
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-            </div>
-
-            <!-- Checkout Form Body -->
-            <div id="checkoutBody" class="p-4 sm:p-5 overflow-y-auto space-y-4">
-                <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-navy-950/70 border border-navy-800">
-                    <div id="modalProductVisual" class="w-16 h-16 rounded-2xl flex items-center justify-center shrink-0"></div>
-                    <div>
-                        <h3 id="modalProductName" class="font-display font-extrabold text-lg text-white leading-tight">DRIP APKMOD</h3>
-                        <p id="modalProductDesc" class="text-xs text-slate-400 mt-1">Deskripsi produk.</p>
-                    </div>
-                </div>
-
-                <!-- 1. Select Duration Package -->
-                <div class="space-y-2">
-                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-300">1. Pilih Durasi Paket</label>
-                    <div id="packageOptionsGrid" class="grid grid-cols-3 gap-2"></div>
-                </div>
-
-                <!-- 2. Payment Method -->
-                <div class="space-y-2">
-                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-300">2. Metode Pembayaran</label>
-                    <div class="grid grid-cols-3 gap-2">
-                        <button type="button" onclick="selectPayment('QRIS Instan')" data-pay="QRIS Instan" class="pay-option active p-2.5 rounded-xl bg-electric-600/20 border-2 border-electric-500 text-center transition-all">
-                            <p class="text-xs font-extrabold text-white">QRIS</p>
-                            <p class="text-[10px] text-emerald-400">Otomatis</p>
-                        </button>
-                        <button type="button" onclick="selectPayment('DANA')" data-pay="DANA" class="pay-option p-2.5 rounded-xl bg-navy-950 border border-navy-700 text-center transition-all">
-                            <p class="text-xs font-bold text-slate-200">DANA</p>
-                            <p class="text-[10px] text-slate-400">Instan</p>
-                        </button>
-                        <button type="button" onclick="selectPayment('GoPay / OVO')" data-pay="GoPay / OVO" class="pay-option p-2.5 rounded-xl bg-navy-950 border border-navy-700 text-center transition-all">
-                            <p class="text-xs font-bold text-slate-200">GoPay/OVO</p>
-                            <p class="text-[10px] text-slate-400">Instan</p>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- 3. Email -->
-                <div class="space-y-1.5">
-                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-300">3. Email Penerima Key</label>
-                    <input type="email" id="checkoutBuyerNote" placeholder="emailkamu@gmail.com" class="w-full h-10 px-3.5 rounded-xl bg-navy-950 border border-navy-700 text-xs text-white outline-none focus:border-electric-500">
-                </div>
-
-                <!-- Total & Pay -->
-                <div class="pt-2 border-t border-navy-800 flex items-center justify-between">
-                    <div>
-                        <p class="text-[11px] text-slate-400">Total Bayar</p>
-                        <p id="checkoutTotalPrice" class="font-display font-extrabold text-2xl text-electric-400">Rp 25.000</p>
-                    </div>
-                    <button id="btnConfirmPurchase" onclick="processInstantPurchase()" class="px-5 py-3 rounded-xl bg-gradient-to-r from-electric-600 to-blue-500 hover:from-electric-500 hover:to-blue-400 text-white text-xs sm:text-sm font-extrabold shadow-lg shadow-electric-600/40 flex items-center gap-2 transition-all active:scale-95">
-                        <i data-lucide="zap" class="w-4 h-4"></i> BAYAR & GENERATE KEY
-                    </button>
-                </div>
-            </div>
-
-            <!-- QRIS / Loading API Processing Screen -->
-            <div id="checkoutLoadingView" class="hidden p-8 text-center space-y-4">
-                <div class="w-14 h-14 rounded-2xl bg-electric-600/20 border border-electric-500/40 mx-auto flex items-center justify-center text-electric-400 animate-spin">
-                    <i data-lucide="loader-2" class="w-8 h-8"></i>
-                </div>
-                <div>
-                    <h4 class="font-display font-extrabold text-lg text-white">MENGHUBUNGI SERVER DRIP API...</h4>
-                    <p class="text-xs text-slate-400 mt-1">Memverifikasi pembayaran & membuat key baru secara otomatis.</p>
-                </div>
-            </div>
-
-            <!-- Success Screen -->
-            <div id="checkoutSuccessView" class="hidden p-5 text-center space-y-4">
-                <div class="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-400/40 mx-auto flex items-center justify-center text-emerald-400">
-                    <i data-lucide="check-circle" class="w-9 h-9"></i>
-                </div>
-                <div>
-                    <span id="successSourceTag" class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold uppercase">GENERATED VIA DRIP API</span>
-                    <h4 class="font-display font-extrabold text-xl text-white mt-1">KEY BERHASIL DIBUAT!</h4>
-                    <p id="successInvoiceText" class="text-xs text-slate-400">Invoice #INV-2026889</p>
-                </div>
-
-                <div class="p-3.5 rounded-2xl bg-navy-950 border border-electric-500/40 space-y-2">
-                    <p class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Kode Lisensi / Key Anda:</p>
-                    <div class="flex items-center justify-between gap-2 bg-navy-900 px-3 py-2.5 rounded-xl border border-navy-700">
-                        <code id="deliveredLicenseKey" class="text-xs sm:text-sm font-mono font-bold text-electric-400 select-all truncate">DRIP-KEY-0000</code>
-                        <button onclick="copyLicenseKey()" class="px-2.5 py-1 rounded-lg bg-electric-600 hover:bg-electric-500 text-white text-[11px] font-bold shrink-0 flex items-center gap-1">
-                            <i data-lucide="copy" class="w-3 h-3"></i> Salin
-                        </button>
-                    </div>
-                </div>
-
-                <div class="flex gap-2 pt-1">
-                    <button onclick="closeCheckoutModal(); openOrdersModal()" class="flex-1 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-white text-xs font-bold border border-navy-600">
-                        Pesanan Saya
-                    </button>
-                    <button onclick="closeCheckoutModal()" class="flex-1 py-2.5 rounded-xl bg-electric-600 hover:bg-electric-500 text-white text-xs font-bold">
-                        Selesai
-                    </button>
-                </div>
-            </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="setAdminTab('products')" id="adminTab-products" class="admin-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-electric-500 text-white">
+            Produk & Durasi
+          </button>
+          <button onclick="setAdminTab('orders')" id="adminTab-orders" class="admin-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-850 text-slate-300 border border-navy-700">
+            Pesanan Masuk
+          </button>
+          <button onclick="setAdminTab('settings')" id="adminTab-settings" class="admin-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-850 text-slate-300 border border-navy-700">
+            Pengaturan Toko
+          </button>
+          <button onclick="switchView('store')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-navy-950 text-slate-300 border border-navy-800 hover:bg-navy-800">
+            Lihat Toko
+          </button>
         </div>
-    </div>
+      </div>
 
-    <!-- ==================== MODAL 2: SELF-SERVICE RESET KEY / HWID ==================== -->
-    <div id="resetKeyModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-        <div class="w-full max-w-md rounded-3xl bg-navy-900 border border-cyan-500/30 p-5 shadow-2xl space-y-4">
+      <!-- Admin Tab 1: Produk & Durasi Bebas + Foto + Stok Manual -->
+      <div id="adminPanel-products" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Form Tambah / Edit Produk -->
+        <div class="lg:col-span-7 bg-navy-900 border border-navy-800 rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 id="formProductTitle" class="text-base font-bold text-white">Tambah Produk Baru</h3>
+            <button type="button" onclick="resetProductForm()" class="text-xs text-electric-400 hover:underline">Reset Form</button>
+          </div>
+
+          <input type="hidden" id="editProductId" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Nama Produk</label>
+              <input id="prodName" type="text" placeholder="Contoh: DRIP APKMOD" class="w-full px-3.5 py-2 rounded-xl bg-navy-950 border border-navy-800 text-sm text-white focus:border-electric-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Kategori</label>
+              <input id="prodCategory" type="text" placeholder="Contoh: Android / iOS / Proxy" class="w-full px-3.5 py-2 rounded-xl bg-navy-950 border border-navy-800 text-sm text-white focus:border-electric-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Deskripsi Singkat</label>
+            <input id="prodDesc" type="text" placeholder="Contoh: Stabil, anti ban, support update terbaru" class="w-full px-3.5 py-2 rounded-xl bg-navy-950 border border-navy-800 text-sm text-white focus:border-electric-500 focus:outline-none" />
+          </div>
+
+          <!-- Foto Produk: Upload File atau URL -->
+          <div class="rounded-xl bg-navy-950/90 border border-navy-800 p-3.5 space-y-3">
+            <label class="block text-xs font-bold text-electric-400">Foto Produk (Upload Galeri/File atau Link URL)</label>
+            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3">
+              <div class="w-20 h-20 rounded-xl bg-navy-900 border border-navy-700 overflow-hidden flex items-center justify-center shrink-0">
+                <img id="prodImagePreview" src="" alt="Preview" class="w-full h-full object-cover hidden" />
+                <span id="prodImagePlaceholder" class="text-[11px] text-slate-500 text-center px-1">No Image</span>
+              </div>
+              <div class="flex-1 w-full space-y-2">
+                <input type="file" id="prodImageFile" accept="image/*" onchange="handleProductImageUpload(event)"
+                       class="block w-full text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-electric-500 file:text-white hover:file:bg-electric-600" />
+                <input type="text" id="prodImageUrl" oninput="handleImageUrlChange()" placeholder="Atau tempel URL gambar (https://...)"
+                       class="w-full px-3 py-1.5 rounded-lg bg-navy-900 border border-navy-800 text-xs text-white focus:border-electric-500 focus:outline-none" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Durasi Custom & Stok Manual Per Durasi -->
+          <div class="space-y-3">
             <div class="flex items-center justify-between">
-                <div class="flex items-center gap-2">
-                    <div class="w-8 h-8 rounded-xl bg-cyan-500/20 flex items-center justify-center text-cyan-400">
-                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-                    </div>
-                    <h3 class="font-display font-extrabold text-xl text-white">RESET KEY / HWID MANDIRI</h3>
-                </div>
-                <button onclick="closeResetKeyModal()" class="w-8 h-8 rounded-full bg-navy-800 flex items-center justify-center text-slate-400 hover:text-white">
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
+              <div>
+                <label class="block text-xs font-bold text-white">Paket Durasi & Stok Key Manual</label>
+                <span class="text-[11px] text-slate-400">Bebas atur durasi (misal: 1 Jam, 3 Jam, 1 Hari, 7 Hari, 30 Hari, Lifetime). Tulis 1 key per baris.</span>
+              </div>
+              <button type="button" onclick="addDurationRow()" class="px-3 py-1.5 rounded-lg bg-electric-500/20 hover:bg-electric-500/30 text-electric-400 border border-electric-500/40 text-xs font-bold">
+                + Tambah Durasi
+              </button>
             </div>
 
-            <p class="text-xs text-slate-400">
-                Ganti perangkat? Pilih produk mod kamu dan masukkan Key atau Username untuk mereset HWID secara otomatis via API Drip.
-            </p>
+            <div id="durationRowsContainer" class="space-y-3"></div>
+          </div>
 
-            <form onsubmit="submitResetKey(event)" class="space-y-3">
-                <div>
-                    <label class="block text-[11px] font-bold text-slate-300 mb-1">Pilih Produk / Mod</label>
-                    <select id="resetGameSelect" class="w-full h-11 px-3 rounded-xl bg-navy-950 border border-navy-700 text-xs text-white outline-none focus:border-cyan-500">
-                        <option value="drip">Drip Client / Drip APKMOD</option>
-                        <option value="fluorite">Fluorite (Max 3 Resets)</option>
-                        <option value="brmod">BRMOD</option>
-                        <option value="velora">Velora (iOS)</option>
-                        <option value="phantom">Phantom</option>
-                        <option value="aimhack">AIMHACK</option>
-                        <option value="rezzx">Rezzx</option>
-                        <option value="legend_wire">Legend Wire</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-[11px] font-bold text-slate-300 mb-1">Masukkan Key Lisensi atau Username</label>
-                    <input type="text" id="resetKeyInput" required placeholder="Contoh: DRIP-VIP-8912-X1" class="w-full h-11 px-3.5 rounded-xl bg-navy-950 border border-navy-700 text-xs text-white font-mono outline-none focus:border-cyan-500">
-                </div>
-                <button type="submit" id="btnSubmitReset" class="w-full py-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-extrabold shadow-lg shadow-cyan-600/30 flex items-center justify-center gap-2 transition-all">
-                    <i data-lucide="refresh-cw" class="w-4 h-4"></i> RESET HWID SEKARANG
-                </button>
-            </form>
-
-            <div id="resetResultBox" class="hidden p-3 rounded-xl bg-navy-950 border border-cyan-500/40 text-xs text-cyan-300"></div>
+          <button type="button" onclick="saveProductFromAdmin()" class="w-full py-3 rounded-xl bg-electric-500 hover:bg-electric-600 text-white font-bold text-sm shadow-lg shadow-electric-500/25 transition">
+            Simpan Produk & Stok Manual
+          </button>
         </div>
-    </div>
 
-    <!-- ==================== MODAL 3: GOOGLE OAUTH ACCOUNT PICKER ==================== -->
-    <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-        <div class="w-full max-w-sm rounded-3xl bg-navy-900 border border-electric-500/30 p-6 shadow-2xl space-y-4 relative">
-            <button onclick="closeAuthModal()" class="absolute right-4 top-4 w-8 h-8 rounded-full bg-navy-800 flex items-center justify-center text-slate-400 hover:text-white">
-                <i data-lucide="x" class="w-4 h-4"></i>
-            </button>
-
-            <div class="text-center space-y-1.5 pt-1">
-                <div class="w-12 h-12 rounded-2xl bg-white mx-auto flex items-center justify-center shadow-lg">
-                    <svg class="w-6 h-6" viewBox="0 0 24 24">
-                        <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
-                        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
-                        <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
-                        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
-                    </svg>
-                </div>
-                <h3 class="font-display font-extrabold text-xl text-white">PILIH AKUN GOOGLE</h3>
-                <p class="text-xs text-slate-400">Untuk melanjutkan ke Niellstore</p>
-            </div>
-
-            <!-- Simulated Google Accounts List -->
-            <div class="space-y-2">
-                <button onclick="selectGoogleAccount('Niell Admin', 'admin@niellstore.com', true)" class="w-full p-3 rounded-2xl bg-navy-950 hover:bg-navy-800 border border-navy-700 hover:border-electric-500 flex items-center gap-3 text-left transition-all">
-                    <div class="w-9 h-9 rounded-full bg-amber-500 text-slate-950 font-extrabold flex items-center justify-center text-sm shrink-0">N</div>
-                    <div class="min-w-0 flex-1">
-                        <p class="text-xs font-bold text-white truncate">Niell Owner (Admin)</p>
-                        <p class="text-[11px] text-slate-400 truncate">admin@niellstore.com</p>
-                    </div>
-                    <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[9px] font-bold">ADMIN</span>
-                </button>
-
-                <button onclick="selectGoogleAccount('Rizky Gamer', 'rizky.gamer@gmail.com', false)" class="w-full p-3 rounded-2xl bg-navy-950 hover:bg-navy-800 border border-navy-700 hover:border-electric-500 flex items-center gap-3 text-left transition-all">
-                    <div class="w-9 h-9 rounded-full bg-electric-600 text-white font-extrabold flex items-center justify-center text-sm shrink-0">R</div>
-                    <div class="min-w-0 flex-1">
-                        <p class="text-xs font-bold text-white truncate">Rizky Gamer</p>
-                        <p class="text-[11px] text-slate-400 truncate">rizky.gamer@gmail.com</p>
-                    </div>
-                </button>
-            </div>
-
-            <div class="relative flex py-1 items-center">
-                <div class="flex-grow border-t border-navy-700"></div>
-                <span class="shrink mx-3 text-[10px] uppercase text-slate-500 font-bold">Atau Email Lain</span>
-                <div class="flex-grow border-t border-navy-700"></div>
-            </div>
-
-            <form onsubmit="handleCustomGoogleEmail(event)" class="flex gap-2">
-                <input type="email" id="customGoogleEmail" required placeholder="nama@gmail.com" class="flex-1 h-10 px-3 rounded-xl bg-navy-950 border border-navy-700 text-xs text-white outline-none focus:border-electric-500">
-                <button type="submit" class="px-4 h-10 rounded-xl bg-electric-600 hover:bg-electric-500 text-white text-xs font-bold">Masuk</button>
-            </form>
+        <!-- Daftar Produk Aktif -->
+        <div class="lg:col-span-5 bg-navy-900 border border-navy-800 rounded-2xl p-5 space-y-3">
+          <h3 class="text-base font-bold text-white">Daftar Produk Aktif (<span id="adminProdCount">0</span>)</h3>
+          <div id="adminProductList" class="space-y-3 max-h-[680px] overflow-y-auto pr-1"></div>
         </div>
-    </div>
+      </div>
 
-    <!-- ==================== MODAL 4: PESANAN SAYA ==================== -->
-    <div id="ordersModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3.5 sm:p-4 bg-black/80 backdrop-blur-sm">
-        <div class="w-full max-w-lg rounded-3xl bg-navy-900 border border-electric-500/30 shadow-2xl overflow-hidden max-h-[85vh] flex flex-col">
-            <div class="p-4 sm:p-5 border-b border-navy-800 flex items-center justify-between bg-navy-950/60">
-                <div class="flex items-center gap-2">
-                    <i data-lucide="key-round" class="w-5 h-5 text-electric-400"></i>
-                    <h3 class="font-display font-extrabold text-lg text-white">PESANAN & LISENSI SAYA</h3>
-                </div>
-                <button onclick="closeOrdersModal()" class="w-8 h-8 rounded-full bg-navy-800 flex items-center justify-center text-slate-400 hover:text-white">
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-            </div>
-            <div id="userOrdersList" class="p-4 sm:p-5 overflow-y-auto space-y-3"></div>
+      <!-- Admin Tab 2: Pesanan Masuk -->
+      <div id="adminPanel-orders" class="hidden bg-navy-900 border border-navy-800 rounded-2xl p-5 space-y-4">
+        <h3 class="text-base font-bold text-white">Riwayat Transaksi & Key Terkirim</h3>
+        <div id="adminOrdersList" class="space-y-3"></div>
+      </div>
+
+      <!-- Admin Tab 3: Pengaturan Toko & Admin Contact -->
+      <div id="adminPanel-settings" class="hidden bg-navy-900 border border-navy-800 rounded-2xl p-5 max-w-2xl space-y-4">
+        <h3 class="text-base font-bold text-white">Pengaturan Toko & Kontak Admin</h3>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Nama Toko</label>
+          <input id="cfgStoreName" type="text" class="w-full px-3.5 py-2 rounded-xl bg-navy-950 border border-navy-800 text-sm text-white" />
         </div>
-    </div>
-
-    <!-- ==================== MODAL 5: ADMIN ADD/EDIT PRODUCT ==================== -->
-    <div id="productFormModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-        <div class="w-full max-w-md rounded-3xl bg-navy-900 border border-electric-500/30 p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
-            <div class="flex items-center justify-between">
-                <h3 id="productFormTitle" class="font-display font-extrabold text-xl text-white">ATUR PRODUK & VARIANT ID</h3>
-                <button onclick="closeProductFormModal()" class="w-8 h-8 rounded-full bg-navy-800 flex items-center justify-center text-slate-400 hover:text-white">
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-            </div>
-            <form onsubmit="saveProductForm(event)" class="space-y-3">
-                <input type="hidden" id="editProductId">
-                <div>
-                    <label class="block text-[11px] font-bold text-slate-300 mb-1">Nama Produk</label>
-                    <input type="text" id="prodNameInput" required placeholder="Contoh: DRIP APKMOD" class="w-full h-10 px-3 rounded-xl bg-navy-950 border border-navy-700 text-xs text-white outline-none focus:border-electric-500">
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-[11px] font-bold text-slate-300 mb-1">Kategori</label>
-                        <select id="prodCategoryInput" class="w-full h-10 px-3 rounded-xl bg-navy-950 border border-navy-700 text-xs text-white outline-none focus:border-electric-500">
-                            <option value="FREE FIRE">FREE FIRE</option>
-                            <option value="PUBG MOBILE">PUBG MOBILE</option>
-                            <option value="PROXY & VPN">PROXY & VPN</option>
-                            <option value="ROOT TOOLS">ROOT TOOLS</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-bold text-slate-300 mb-1">Harga 1 Hari (Rp)</label>
-                        <input type="number" id="prodPriceInput" required min="1000" step="1000" placeholder="25000" class="w-full h-10 px-3 rounded-xl bg-navy-950 border border-navy-700 text-xs text-white outline-none focus:border-electric-500">
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-[11px] font-bold text-slate-300 mb-1">Mode Pengiriman Key</label>
-                    <select id="prodModeInput" onchange="toggleProductModeFields()" class="w-full h-10 px-3 rounded-xl bg-navy-950 border border-navy-700 text-xs text-white outline-none focus:border-electric-500">
-                        <option value="AUTO_API">Auto API Drip (Otomatis via Variant ID)</option>
-                        <option value="MANUAL">Stok Manual (Dari Daftar Key)</option>
-                    </select>
-                </div>
-
-                <!-- Variant IDs Mapping for Auto API -->
-                <div id="autoApiFields" class="p-3 rounded-xl bg-navy-950 border border-electric-500/30 space-y-2">
-                    <p class="text-[11px] font-bold text-electric-400">Mapping Variant ID dari Drip API:</p>
-                    <div class="grid grid-cols-3 gap-2">
-                        <div>
-                            <label class="block text-[10px] text-slate-400 mb-1">Variant 1 Hari</label>
-                            <input type="text" id="var1dInput" value="1" class="w-full h-9 px-2.5 rounded-lg bg-navy-900 border border-navy-700 text-xs text-white font-mono">
-                        </div>
-                        <div>
-                            <label class="block text-[10px] text-slate-400 mb-1">Variant 7 Hari</label>
-                            <input type="text" id="var7dInput" value="2" class="w-full h-9 px-2.5 rounded-lg bg-navy-900 border border-navy-700 text-xs text-white font-mono">
-                        </div>
-                        <div>
-                            <label class="block text-[10px] text-slate-400 mb-1">Variant 30 Hari</label>
-                            <input type="text" id="var30dInput" value="3" class="w-full h-9 px-2.5 rounded-lg bg-navy-900 border border-navy-700 text-xs text-white font-mono">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Manual Stock Keys -->
-                <div id="manualStockFields" class="hidden p-3 rounded-xl bg-navy-950 border border-navy-700 space-y-1.5">
-                    <label class="block text-[11px] font-bold text-slate-300">Stok Key Manual (Pisahkan dengan koma)</label>
-                    <textarea id="manualKeysInput" rows="2" placeholder="KEY-001, KEY-002, KEY-003" class="w-full p-2.5 rounded-lg bg-navy-900 border border-navy-700 text-xs text-white font-mono"></textarea>
-                </div>
-
-                <div>
-                    <label class="block text-[11px] font-bold text-slate-300 mb-1">Deskripsi Singkat</label>
-                    <input type="text" id="prodDescInput" required placeholder="Fitur VIP lengkap, anti-banned, proses 1 detik." class="w-full h-10 px-3 rounded-xl bg-navy-950 border border-navy-700 text-xs text-white outline-none focus:border-electric-500">
-                </div>
-                <button type="submit" class="w-full py-3 rounded-xl bg-electric-600 hover:bg-electric-500 text-white text-xs font-extrabold shadow-lg shadow-electric-600/30">
-                    SIMPAN KONFIGURASI PRODUK
-                </button>
-            </form>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Nomor WhatsApp Admin (Format 08... atau 628...)</label>
+          <input id="cfgWaNumber" type="text" class="w-full px-3.5 py-2 rounded-xl bg-navy-950 border border-navy-800 text-sm text-white" />
         </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Teks Running Pengumuman</label>
+          <input id="cfgMarquee" type="text" class="w-full px-3.5 py-2 rounded-xl bg-navy-950 border border-navy-800 text-sm text-white" />
+        </div>
+        <button type="button" onclick="saveStoreSettings()" class="px-5 py-2.5 rounded-xl bg-electric-500 hover:bg-electric-600 text-white font-bold text-sm">
+          Simpan Pengaturan
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-navy-950 border-t border-navy-800/90 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div>
+        <span class="font-bold text-white" id="footerStoreName">Niellstore</span> • WhatsApp Admin:
+        <a id="footerWaLink" href="https://wa.me/6285194336082" target="_blank" rel="noopener noreferrer" class="text-electric-400 font-semibold hover:underline">
+          085194336082
+        </a>
+      </div>
+      <div class="flex items-center gap-3">
+        <button onclick="openAdminDemo()" class="px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 border border-navy-800 text-slate-200 font-semibold">
+          Mode Demo Admin
+        </button>
+      </div>
     </div>
+  </footer>
 
-    <!-- ==================== SYSTEM TOAST ==================== -->
-    <div id="systemToast" class="fixed top-20 right-4 z-50 hidden max-w-xs rounded-xl bg-navy-800 border border-electric-500/50 px-4 py-3 text-xs font-semibold text-white shadow-2xl"></div>
+  <!-- Modal Checkout -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-navy-900 border border-navy-700 rounded-2xl max-w-md w-full p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-white">Checkout Pesanan</h3>
+        <button onclick="closeCheckoutModal()" class="text-slate-400 hover:text-white text-lg">✕</button>
+      </div>
+      <div id="checkoutSummary" class="rounded-xl bg-navy-950 border border-navy-800 p-3.5 space-y-1 text-sm"></div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-300 mb-1">Metode Pembayaran</label>
+        <select id="paymentMethod" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-navy-800 text-sm text-white">
+          <option value="QRIS Instan">QRIS Instan (All E-Wallet & Bank)</option>
+          <option value="DANA">DANA</option>
+          <option value="OVO / GoPay">OVO / GoPay</option>
+          <option value="Transfer Bank">Transfer Bank</option>
+        </select>
+      </div>
+      <button id="btnConfirmPay" onclick="processCheckout()" class="w-full py-3 rounded-xl bg-electric-500 hover:bg-electric-600 text-white font-bold text-sm transition">
+        Bayar & Kirim Key Otomatis
+      </button>
+    </div>
+  </div>
 
-    <!-- ==================== APPLICATION LOGIC ==================== -->
-    <script>
-        // Default Catalog with Pre-mapped Drip Variant IDs
-        const INITIAL_PRODUCTS = [
-            { id: 'p-1', name: 'DRIP APKMOD VIP', category: 'FREE FIRE', price: 25000, sold: 3542, mode: 'AUTO_API', variants: { '1 Hari': '1', '7 Hari': '2', '30 Hari': '3' }, manualKeys: [], theme: 'purple', desc: 'Drip Client Mod Menu resmi, aimbot halus, ESP lengkap & anti-ban.' },
-            { id: 'p-2', name: 'DRIP PROXY PRO', category: 'PROXY & VPN', price: 20000, sold: 2810, mode: 'AUTO_API', variants: { '1 Hari': '4', '7 Hari': '5', '30 Hari': '6' }, manualKeys: [], theme: 'cyan', desc: 'Drip Proxy bypass keamanan server ping rendah & stabil.' },
-            { id: 'p-3', name: 'PHANTOM VIP MOD', category: 'FREE FIRE', price: 30000, sold: 1940, mode: 'AUTO_API', variants: { '1 Hari': '7', '7 Hari': '8', '30 Hari': '9' }, manualKeys: [], theme: 'blue', desc: 'Phantom Mod VIP performa ringan dengan fitur reset HWID mandiri.' },
-            { id: 'p-4', name: 'AIMHACK EXTERNAL', category: 'PUBG MOBILE', price: 35000, sold: 2315, mode: 'AUTO_API', variants: { '1 Hari': '10', '7 Hari': '11', '30 Hari': '12' }, manualKeys: [], theme: 'rose', desc: 'AIMHACK aman tanpa modifikasi OBB, cocok untuk push rank.' },
-            { id: 'p-5', name: 'VELORA IOS VIP', category: 'FREE FIRE', price: 40000, sold: 1420, mode: 'AUTO_API', variants: { '1 Hari': '13', '7 Hari': '14', '30 Hari': '15' }, manualKeys: [], theme: 'cyan', desc: 'Velora khusus iPhone & iPad tanpa jailbreak, instalasi mudah.' },
-            { id: 'p-6', name: 'BRMOD ROOT & NON-ROOT', category: 'ROOT TOOLS', price: 25000, sold: 4205, mode: 'AUTO_API', variants: { '1 Hari': '16', '7 Hari': '17', '30 Hari': '18' }, manualKeys: [], theme: 'emerald', desc: 'BRMOD legendaris dukungan perangkat root & non-root.' },
-            { id: 'p-7', name: 'REZZX ANDROID + IOS', category: 'FREE FIRE', price: 30000, sold: 1975, mode: 'AUTO_API', variants: { '1 Hari': '19', '7 Hari': '20', '30 Hari': '21' }, manualKeys: [], theme: 'purple', desc: 'Lisensi lintas platform Rezzx untuk Android dan iOS.' },
-            { id: 'p-8', name: 'LEGEND WIRE PRO', category: 'PROXY & VPN', price: 25000, sold: 3128, mode: 'AUTO_API', variants: { '1 Hari': '22', '7 Hari': '23', '30 Hari': '24' }, manualKeys: [], theme: 'blue', desc: 'Legend Wire koneksi privat terenkripsi anti-deteksi.' }
-        ];
+  <!-- Modal Login Google -->
+  <div id="googleLoginModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-navy-900 border border-navy-700 rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-white">Masuk dengan Akun Google</h3>
+        <button onclick="closeGoogleModal()" class="text-slate-400 hover:text-white text-lg">✕</button>
+      </div>
+      <p class="text-xs text-slate-400">Pilih akun untuk menyimpan riwayat key atau masuk sebagai Admin toko.</p>
+      <div class="space-y-2.5">
+        <button onclick="loginAsUser('Buyer Niellstore', 'buyer.niell@gmail.com', false)" class="w-full p-3 rounded-xl bg-navy-950 hover:bg-navy-850 border border-navy-800 text-left flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-electric-500/20 text-electric-400 flex items-center justify-center font-bold">B</div>
+          <div>
+            <div class="text-xs font-bold text-white">Buyer Niellstore</div>
+            <div class="text-[11px] text-slate-400">buyer.niell@gmail.com • Pembeli</div>
+          </div>
+        </button>
+        <button onclick="loginAsUser('Admin Niellstore', 'admin.niellstore@gmail.com', true)" class="w-full p-3 rounded-xl bg-navy-950 hover:bg-navy-850 border border-electric-500/40 text-left flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-electric-500 text-white flex items-center justify-center font-bold">A</div>
+          <div>
+            <div class="text-xs font-bold text-white">Admin Niellstore</div>
+            <div class="text-[11px] text-electric-400">admin.niellstore@gmail.com • Akses Admin</div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
 
-        // Load or Initialize Persistent State from LocalStorage
-        const STORAGE_KEY = 'niellstore_drip_v2';
-        let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || {
-            products: INITIAL_PRODUCTS,
-            orders: [],
-            apiConfig: {
-                appsScriptUrl: '',
-                demoSimulation: true
-            },
-            settings: {
-                brandName: 'NIELLSTORE',
-                marqueeText: 'Selamat Datang di Niellstore • Sistem Auto-Generate Key API Drip Aktif 24 Jam Nonstop • Beli Sekarang Key Langsung Keluar Otomatis 🚀',
-                adminEmail: 'admin@niellstore.com'
-            },
-            currentUser: null
+  <script>
+    const STORAGE_KEY = "niellstore_manual_v1";
+
+    const DEFAULT_DATA = {
+      settings: {
+        storeName: "Niellstore",
+        waNumber: "085194336082",
+        marquee: "⚡ Selamat datang di Niellstore — Stok manual ready, pengiriman key instan setelah checkout! • Admin WA: 085194336082"
+      },
+      banners: [
+        {
+          title: "Niellstore — Digital Key & License Store",
+          subtitle: "Pilihan durasi fleksibel (1 Jam, 1 Hari, 7 Hari, 30 Hari) & key terkirim instan ke akunmu.",
+          tag: "STOK MANUAL READY"
+        },
+        {
+          title: "Support Cepat & Amanah",
+          subtitle: "Butuh bantuan paket atau kendala aktivasi? Hubungi admin langsung di 085194336082.",
+          tag: "ADMIN FAST RESPONSE"
+        }
+      ],
+      products: [
+        {
+          id: "prod-drip-apk",
+          name: "DRIP APKMOD",
+          category: "Android",
+          desc: "Paket lisensi DRIP APKMOD dengan pilihan durasi jam dan harian sesuai kebutuhan.",
+          image: "",
+          variants: [
+            { id: "v-1h", label: "1 Jam", price: 15000, keys: ["DRIP-1H-9921A", "DRIP-1H-4418B", "DRIP-1H-7720C"] },
+            { id: "v-1d", label: "1 Hari", price: 35000, keys: ["DRIP-1D-1029X", "DRIP-1D-8834Y"] },
+            { id: "v-7d", label: "7 Hari", price: 110000, keys: ["DRIP-7D-5512K"] },
+            { id: "v-30d", label: "30 Hari", price: 210000, keys: ["DRIP-30D-3301M"] }
+          ]
+        },
+        {
+          id: "prod-drip-proxy",
+          name: "DRIP PROXY",
+          category: "Proxy & Tool",
+          desc: "Akses DRIP PROXY stabil dengan durasi fleksibel dan pengiriman key langsung setelah bayar.",
+          image: "",
+          variants: [
+            { id: "vp-3h", label: "3 Jam", price: 20000, keys: ["PROXY-3H-2101", "PROXY-3H-2102"] },
+            { id: "vp-1d", label: "1 Hari", price: 40000, keys: ["PROXY-1D-5091"] },
+            { id: "vp-14d", label: "14 Hari", price: 165000, keys: ["PROXY-14D-8801"] }
+          ]
+        },
+        {
+          id: "prod-phantom",
+          name: "Phantom License",
+          category: "License Key",
+          desc: "Lisensi Phantom siap pakai, atur durasi paket sesuai keperluanmu.",
+          image: "",
+          variants: [
+            { id: "ph-1d", label: "1 Hari", price: 30000, keys: ["PHN-1D-7711", "PHN-1D-7712"] },
+            { id: "ph-30d", label: "30 Hari", price: 195000, keys: ["PHN-30D-9001"] }
+          ]
+        }
+      ],
+      orders: [],
+      user: null
+    };
+
+    let state = loadState();
+    let selectedCategory = "Semua";
+    let selectedVariantByProd = {};
+    let currentBannerIdx = 0;
+    let activeInfoTab = "howto";
+    let pendingCheckout = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_DATA);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_DATA),
+          ...parsed,
+          settings: { ...DEFAULT_DATA.settings, ...(parsed.settings || {}) }
         };
+      } catch (e) {
+        return structuredClone(DEFAULT_DATA);
+      }
+    }
 
-        let selectedCategory = 'SEMUA';
-        let searchQuery = '';
-        let activeProduct = null;
-        let selectedPackage = null;
-        let selectedPayment = 'QRIS Instan';
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
 
-        function saveState() {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    function formatIDR(num) {
+      return "Rp " + Number(num || 0).toLocaleString("id-ID");
+    }
+
+    function formatWaLink(num) {
+      const clean = String(num || "085194336082").replace(/\D/g, "");
+      if (clean.startsWith("0")) return "https://wa.me/62" + clean.slice(1);
+      if (clean.startsWith("62")) return "https://wa.me/" + clean;
+      return "https://wa.me/6285194336082";
+    }
+
+    function showToast(title, msg) {
+      const container = document.getElementById("toastContainer");
+      const el = document.createElement("div");
+      el.className = "bg-navy-900 border border-electric-500/50 text-white px-4 py-3 rounded-xl shadow-xl text-xs";
+      el.innerHTML = `<div class="font-bold text-electric-400">${title}</div><div class="text-slate-200 mt-0.5">${msg}</div>`;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 4000);
+    }
+
+    function switchView(view) {
+      document.getElementById("viewStore").classList.toggle("hidden", view !== "store");
+      document.getElementById("viewOrders").classList.toggle("hidden", view !== "orders");
+      document.getElementById("viewAdmin").classList.toggle("hidden", view !== "admin");
+      if (view === "orders") renderOrders();
+      if (view === "admin") renderAdminAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openAdminDemo() {
+      if (!state.user || !state.user.isAdmin) {
+        state.user = { name: "Admin Niellstore", email: "admin.niellstore@gmail.com", isAdmin: true };
+        saveState();
+        renderHeader();
+      }
+      switchView("admin");
+    }
+
+    function renderHeader() {
+      document.getElementById("navStoreName").textContent = state.settings.storeName;
+      document.getElementById("footerStoreName").textContent = state.settings.storeName;
+      const waHref = formatWaLink(state.settings.waNumber);
+      document.getElementById("waDirectBtn").href = waHref;
+      document.getElementById("waDirectBtn").innerHTML = `<span>💬 Chat Admin (${state.settings.waNumber})</span>`;
+      document.getElementById("footerWaLink").href = waHref;
+      document.getElementById("footerWaLink").textContent = state.settings.waNumber;
+
+      const mText = state.settings.marquee;
+      document.getElementById("marqueeText").innerHTML = `
+        <span class="mx-6">${mText}</span>
+        <span class="mx-6">${mText}</span>
+        <span class="mx-6">${mText}</span>
+      `;
+
+      document.getElementById("orderBadgeCount").textContent = state.orders.length;
+
+      const authArea = document.getElementById("authArea");
+      if (!state.user) {
+        authArea.innerHTML = `
+          <button onclick="openGoogleModal()" class="px-3.5 py-2 rounded-xl bg-electric-500 hover:bg-electric-600 text-white text-xs sm:text-sm font-bold transition">
+            Masuk Google
+          </button>
+        `;
+      } else {
+        authArea.innerHTML = `
+          ${state.user.isAdmin ? `<button onclick="switchView('admin')" class="px-3 py-2 rounded-xl bg-electric-500/20 hover:bg-electric-500/30 text-electric-400 border border-electric-500/40 text-xs sm:text-sm font-bold">Panel Admin</button>` : ""}
+          <button onclick="logoutUser()" class="px-3 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 border border-navy-800 text-xs text-slate-300 font-semibold">
+            Keluar
+          </button>
+        `;
+      }
+    }
+
+    function openGoogleModal() { document.getElementById("googleLoginModal").classList.remove("hidden"); }
+    function closeGoogleModal() { document.getElementById("googleLoginModal").classList.add("hidden"); }
+    function loginAsUser(name, email, isAdmin) {
+      state.user = { name, email, isAdmin };
+      saveState();
+      closeGoogleModal();
+      renderHeader();
+      showToast("Berhasil Masuk", `Login sebagai ${name}`);
+      if (isAdmin) switchView("admin");
+    }
+    function logoutUser() {
+      state.user = null;
+      saveState();
+      renderHeader();
+      switchView("store");
+    }
+
+    function renderBanner() {
+      const slidesEl = document.getElementById("bannerSlides");
+      const dotsEl = document.getElementById("bannerDots");
+      const b = state.banners[currentBannerIdx % state.banners.length];
+
+      slidesEl.innerHTML = `
+        <div class="h-full w-full bg-gradient-to-r from-navy-950 via-navy-850 to-blue-950/70 p-6 sm:p-10 flex flex-col justify-center">
+          <span class="inline-block w-fit px-3 py-1 rounded-full bg-electric-500/15 border border-electric-500/30 text-electric-400 text-[11px] font-bold mb-3">
+            ${b.tag}
+          </span>
+          <h1 class="text-2xl sm:text-4xl font-extrabold text-white max-w-2xl leading-tight">${b.title}</h1>
+          <p class="text-xs sm:text-base text-slate-300 mt-2 max-w-xl">${b.subtitle}</p>
+        </div>
+      `;
+
+      dotsEl.innerHTML = state.banners.map((_, idx) => `
+        <button onclick="currentBannerIdx=${idx};renderBanner()" class="h-2 rounded-full transition-all ${idx === currentBannerIdx ? "w-6 bg-electric-400" : "w-2 bg-slate-600"}"></button>
+      `).join("");
+    }
+
+    setInterval(() => {
+      if (state.banners.length > 1) {
+        currentBannerIdx = (currentBannerIdx + 1) % state.banners.length;
+        renderBanner();
+      }
+    }, 5000);
+
+    function renderCategories() {
+      const cats = ["Semua", ...new Set(state.products.map(p => p.category).filter(Boolean))];
+      document.getElementById("categoryTabs").innerHTML = cats.map(c => `
+        <button onclick="selectedCategory='${c.replace(/'/g, "\\'")}';renderCategories();renderProducts()"
+          class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition ${
+            selectedCategory === c
+              ? "bg-electric-500 text-white shadow-lg shadow-electric-500/20"
+              : "bg-navy-900 text-slate-300 border border-navy-800 hover:border-navy-700"
+          }">
+          ${c}
+        </button>
+      `).join("");
+    }
+
+    function renderProducts() {
+      const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+      const filtered = state.products.filter(p => {
+        const matchCat = selectedCategory === "Semua" || p.category === selectedCategory;
+        const matchQuery = !q || p.name.toLowerCase().includes(q) || (p.desc || "").toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+
+      const grid = document.getElementById("productGrid");
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400 bg-navy-900 rounded-2xl border border-navy-800">Produk tidak ditemukan.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(prod => {
+        const variants = prod.variants && prod.variants.length ? prod.variants : [{ id: "def", label: "1 Hari", price: 25000, keys: [] }];
+        if (!selectedVariantByProd[prod.id] || !variants.some(v => v.id === selectedVariantByProd[prod.id])) {
+          selectedVariantByProd[prod.id] = variants[0].id;
         }
+        const activeVar = variants.find(v => v.id === selectedVariantByProd[prod.id]) || variants[0];
+        const stockCount = (activeVar.keys || []).length;
 
-        function formatIDR(num) {
-            return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
-        }
+        const imgHtml = prod.image
+          ? `<img src="${prod.image}" alt="${prod.name}" class="w-full h-44 object-cover rounded-xl bg-navy-950 border border-navy-800" />`
+          : `<div class="w-full h-44 rounded-xl bg-gradient-to-br from-navy-850 to-navy-950 border border-navy-800 flex flex-col items-center justify-center text-slate-400">
+               <span class="text-2xl font-extrabold text-electric-400">${prod.name.slice(0, 2).toUpperCase()}</span>
+               <span class="text-[11px] mt-1">${prod.category || "Digital Key"}</span>
+             </div>`;
 
-        // ==================== PRODUCT VISUAL & GRID ====================
-        function getProductVisualHTML(product, sizeClass = 'h-24 sm:h-28') {
-            const themes = {
-                blue: { bg: 'from-blue-600/30 via-navy-800 to-navy-950', ring: 'border-blue-500/40', iconColor: '#60a5fa' },
-                purple: { bg: 'from-purple-600/30 via-indigo-900/70 to-navy-950', ring: 'border-purple-500/40', iconColor: '#c084fc' },
-                cyan: { bg: 'from-cyan-500/30 via-sky-900/70 to-navy-950', ring: 'border-cyan-400/40', iconColor: '#22d3ee' },
-                emerald: { bg: 'from-emerald-500/30 via-teal-900/70 to-navy-950', ring: 'border-emerald-400/40', iconColor: '#34d399' },
-                rose: { bg: 'from-rose-600/30 via-red-950/70 to-navy-950', ring: 'border-rose-500/40', iconColor: '#fb7185' }
-            };
-            const t = themes[product.theme] || themes.blue;
-            const initials = product.name.split(' ').slice(0, 2).map(w => w[0]).join('');
-
-            return `
-                <div class="relative w-full ${sizeClass} rounded-xl bg-gradient-to-b ${t.bg} border ${t.ring} flex flex-col items-center justify-center overflow-hidden shadow-inner">
-                    <div class="absolute inset-0 opacity-25" style="background-image: radial-gradient(${t.iconColor} 1px, transparent 1px); background-size: 10px 10px;"></div>
-                    <div class="relative z-10 flex flex-col items-center">
-                        <svg class="w-9 h-9 sm:w-11 sm:h-11 drop-shadow-lg" viewBox="0 0 24 24" fill="none" stroke="${t.iconColor}" stroke-width="1.8">
-                            <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
-                        </svg>
-                        <span class="font-display font-black text-[10px] tracking-widest text-white/90 uppercase mt-1 bg-black/40 px-2 py-0.2 rounded">${initials} VIP</span>
-                    </div>
+        return `
+          <div class="bg-navy-900 border border-navy-800 hover:border-electric-500/40 rounded-2xl p-4 flex flex-col justify-between gap-4 transition">
+            <div class="space-y-3">
+              ${imgHtml}
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="text-[11px] font-bold text-electric-400 uppercase">${prod.category || "Produk"}</span>
+                  <h3 class="text-base font-extrabold text-white">${prod.name}</h3>
                 </div>
-            `;
-        }
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${stockCount > 0 ? "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30" : "bg-rose-500/15 text-rose-400 border border-rose-500/30"}">
+                  Stok: ${stockCount}
+                </span>
+              </div>
+              <p class="text-xs text-slate-400 leading-relaxed">${prod.desc || ""}</p>
 
-        function renderProductGrid() {
-            const grid = document.getElementById('productGrid');
-            const emptyState = document.getElementById('emptyProductState');
-            const countBadge = document.getElementById('productCountBadge');
-
-            const filtered = state.products.filter(p => {
-                const matchCat = selectedCategory === 'SEMUA' || p.category.toUpperCase() === selectedCategory;
-                const matchQ = !searchQuery || p.name.toLowerCase().includes(searchQuery) || p.category.toLowerCase().includes(searchQuery);
-                return matchCat && matchQ;
-            });
-
-            countBadge.textContent = filtered.length;
-
-            if (filtered.length === 0) {
-                grid.innerHTML = '';
-                emptyState.classList.remove('hidden');
-                return;
-            }
-
-            emptyState.classList.add('hidden');
-            grid.innerHTML = filtered.map(product => `
-                <article onclick="openCheckoutModal('${product.id}')" class="card-glow rounded-2xl p-2 sm:p-2.5 flex flex-col justify-between cursor-pointer group relative overflow-hidden">
-                    <div class="relative">
-                        <span class="absolute top-1.5 right-1.5 z-20 px-1.5 sm:px-2 py-0.5 rounded-md bg-electric-600 text-white text-[8px] sm:text-[9px] font-black uppercase tracking-wider shadow">
-                            ${product.mode === 'AUTO_API' ? '⚡ AUTO' : 'INSTAN'}
-                        </span>
-                        ${getProductVisualHTML(product)}
-                    </div>
-
-                    <div class="pt-2.5 pb-1 px-0.5 text-center space-y-1 flex-1 flex flex-col justify-between">
-                        <h3 class="font-display font-extrabold text-xs sm:text-sm text-white uppercase leading-tight line-clamp-2 group-hover:text-electric-400 transition-colors">
-                            ${product.name}
-                        </h3>
-
-                        <div class="space-y-1.5 pt-1">
-                            <div class="flex items-center justify-center gap-1 text-[10px] font-semibold text-slate-400">
-                                <span>${Number(product.sold).toLocaleString('id-ID')} Terjual</span>
-                            </div>
-
-                            <div class="pt-1 border-t border-navy-800/90 flex items-center justify-between gap-1">
-                                <span class="text-[10px] sm:text-xs font-extrabold text-white truncate">${formatIDR(product.price)}</span>
-                                <span class="px-2 py-0.5 rounded-lg bg-electric-600 group-hover:bg-electric-500 text-white text-[9px] sm:text-[10px] font-bold shrink-0">
-                                    BELI
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-            `).join('');
-
-            lucide.createIcons();
-        }
-
-        function filterCategory(cat) {
-            selectedCategory = cat;
-            document.querySelectorAll('.cat-pill').forEach(btn => {
-                if (btn.dataset.cat === cat) {
-                    btn.className = 'cat-pill active shrink-0 px-4 py-2 rounded-xl text-xs font-extrabold tracking-wide uppercase transition-all bg-electric-600 text-white shadow-md shadow-electric-600/30';
-                } else {
-                    btn.className = 'cat-pill shrink-0 px-4 py-2 rounded-xl text-xs font-bold tracking-wide uppercase transition-all bg-navy-900 text-slate-300 border border-navy-700 hover:border-electric-500/50';
-                }
-            });
-            renderProductGrid();
-        }
-
-        function handleSearch() {
-            searchQuery = document.getElementById('searchInput').value.toLowerCase().trim();
-            const clearBtn = document.getElementById('clearSearchBtn');
-            if (searchQuery.length > 0) clearBtn.classList.remove('hidden');
-            else clearBtn.classList.add('hidden');
-            renderProductGrid();
-        }
-
-        function clearSearch() {
-            document.getElementById('searchInput').value = '';
-            handleSearch();
-        }
-
-        function scrollToProducts() {
-            switchView('store');
-            document.getElementById('productsSection').scrollIntoView({ behavior: 'smooth' });
-        }
-
-        // ==================== CAROUSEL ====================
-        let currentSlide = 0;
-        function goToSlide(idx) {
-            currentSlide = idx;
-            document.getElementById('carouselTrack').style.transform = `translateX(-${idx * 100}%)`;
-            [0, 1].forEach(i => {
-                document.getElementById(`dot-${i}`).className = i === idx
-                    ? 'w-6 h-2 rounded-full bg-electric-500 transition-all'
-                    : 'w-2 h-2 rounded-full bg-slate-500/60 hover:bg-slate-400 transition-all';
-            });
-        }
-        setInterval(() => goToSlide((currentSlide + 1) % 2), 6000);
-
-        // ==================== CHECKOUT & AUTO API DRIP CALL ====================
-        function openCheckoutModal(productId) {
-            const product = state.products.find(p => p.id === productId);
-            if (!product) return;
-            activeProduct = product;
-
-            document.getElementById('checkoutBody').classList.remove('hidden');
-            document.getElementById('checkoutLoadingView').classList.add('hidden');
-            document.getElementById('checkoutSuccessView').classList.add('hidden');
-
-            document.getElementById('modalProductCategory').textContent = product.category;
-            document.getElementById('modalFulfillmentBadge').textContent = product.mode === 'AUTO_API' ? 'AUTO API DRIP' : 'STOK MANUAL';
-            document.getElementById('modalProductName').textContent = product.name;
-            document.getElementById('modalProductDesc').textContent = product.desc;
-            document.getElementById('modalProductVisual').innerHTML = getProductVisualHTML(product, 'w-16 h-16');
-
-            if (state.currentUser) {
-                document.getElementById('checkoutBuyerNote').value = state.currentUser.email;
-            }
-
-            const base = Number(product.price);
-            const packages = [
-                { label: '1 Hari', price: base, variantId: product.variants?.['1 Hari'] || '1' },
-                { label: '7 Hari', price: Math.round(base * 2.4), variantId: product.variants?.['7 Hari'] || '2' },
-                { label: '30 Hari', price: Math.round(base * 4.5), variantId: product.variants?.['30 Hari'] || '3' }
-            ];
-
-            const pkgGrid = document.getElementById('packageOptionsGrid');
-            pkgGrid.innerHTML = packages.map((pkg, idx) => `
-                <button type="button" onclick='selectPackage(${JSON.stringify(pkg)}, this)'
-                    class="pkg-btn p-2.5 rounded-xl text-left transition-all ${idx === 0 ? 'bg-electric-600/20 border-2 border-electric-500' : 'bg-navy-950 border border-navy-700 hover:border-electric-500/40'}">
-                    <p class="text-xs font-extrabold text-white">${pkg.label}</p>
-                    <p class="text-[11px] font-bold text-electric-400 mt-0.5">${formatIDR(pkg.price)}</p>
-                </button>
-            `).join('');
-
-            selectPackage(packages[0], pkgGrid.firstElementChild);
-
-            const modal = document.getElementById('checkoutModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            lucide.createIcons();
-        }
-
-        function closeCheckoutModal() {
-            const modal = document.getElementById('checkoutModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function selectPackage(pkg, el) {
-            selectedPackage = pkg;
-            document.getElementById('checkoutTotalPrice').textContent = formatIDR(pkg.price);
-            document.querySelectorAll('.pkg-btn').forEach(btn => {
-                btn.className = 'pkg-btn p-2.5 rounded-xl text-left transition-all bg-navy-950 border border-navy-700 hover:border-electric-500/40';
-            });
-            if (el) el.className = 'pkg-btn p-2.5 rounded-xl text-left transition-all bg-electric-600/20 border-2 border-electric-500';
-        }
-
-        function selectPayment(method) {
-            selectedPayment = method;
-            document.querySelectorAll('.pay-option').forEach(btn => {
-                btn.className = btn.dataset.pay === method
-                    ? 'pay-option active p-2.5 rounded-xl bg-electric-600/20 border-2 border-electric-500 text-center transition-all'
-                    : 'pay-option p-2.5 rounded-xl bg-navy-950 border border-navy-700 text-center transition-all';
-            });
-        }
-
-        async function processInstantPurchase() {
-            if (!activeProduct || !selectedPackage) return;
-            const buyerEmail = document.getElementById('checkoutBuyerNote').value.trim() || (state.currentUser ? state.currentUser.email : 'guest@niellstore.com');
-
-            document.getElementById('checkoutBody').classList.add('hidden');
-            document.getElementById('checkoutLoadingView').classList.remove('hidden');
-
-            let deliveredKey = '';
-            let sourceTag = 'AUTO API DRIP';
-
-            try {
-                if (activeProduct.mode === 'AUTO_API') {
-                    const webhookUrl = state.apiConfig.appsScriptUrl.trim();
-                    if (webhookUrl) {
-                        // Live Call to Google Apps Script Bridge -> Drip API
-                        const res = await fetch(webhookUrl, {
-                            method: 'POST',
-                            body: JSON.stringify({
-                                action: 'generate_key',
-                                variant_id: selectedPackage.variantId,
-                                quantity: 1
-                            })
-                        });
-                        const data = await res.json();
-                        // Extract key from Drip API response structure
-                        const raw = data.raw || data;
-                        if (raw.keys && Array.isArray(raw.keys) && raw.keys.length > 0) {
-                            deliveredKey = typeof raw.keys[0] === 'string' ? raw.keys[0] : (raw.keys[0].key || JSON.stringify(raw.keys[0]));
-                        } else if (raw.key) {
-                            deliveredKey = raw.key;
-                        } else if (raw.data && raw.data.key) {
-                            deliveredKey = raw.data.key;
-                        } else {
-                            throw new Error(raw.message || raw.error || 'Respons API tidak mengembalikan key. Pastikan saldo Drip cukup & Variant ID benar.');
-                        }
-                        sourceTag = 'LIVE DRIP API';
-                    } else if (state.apiConfig.demoSimulation) {
-                        // Simulated API response when Apps Script URL not set yet
-                        await new Promise(r => setTimeout(r, 900));
-                        const prefix = activeProduct.name.replace(/[^A-Z0-9]/gi, '').slice(0, 5).toUpperCase();
-                        deliveredKey = `${prefix}-V${selectedPackage.variantId}-${Math.random().toString(36).substring(2, 8).toUpperCase()}`;
-                        sourceTag = 'SIMULASI API DRIP';
-                    } else {
-                        throw new Error('URL Google Apps Script belum diatur di Panel Admin!');
-                    }
-                } else {
-                    // Manual Stock Mode
-                    await new Promise(r => setTimeout(r, 500));
-                    if (activeProduct.manualKeys && activeProduct.manualKeys.length > 0) {
-                        deliveredKey = activeProduct.manualKeys.shift();
-                        sourceTag = 'STOK MANUAL';
-                    } else {
-                        throw new Error('Stok key manual untuk produk ini sedang habis.');
-                    }
-                }
-
-                // Record Order
-                const invoiceId = 'INV-' + Math.floor(100000 + Math.random() * 900000);
-                state.orders.unshift({
-                    invoice: invoiceId,
-                    buyerEmail,
-                    productName: activeProduct.name,
-                    duration: selectedPackage.label,
-                    price: selectedPackage.price,
-                    paymentMethod: selectedPayment,
-                    sourceTag,
-                    licenseKey: deliveredKey,
-                    createdAt: new Date().toLocaleString('id-ID')
-                });
-
-                activeProduct.sold = (activeProduct.sold || 0) + 1;
-                saveState();
-                renderProductGrid();
-                updateUserBadge();
-
-                // Show Success View
-                document.getElementById('checkoutLoadingView').classList.add('hidden');
-                document.getElementById('checkoutSuccessView').classList.remove('hidden');
-                document.getElementById('successSourceTag').textContent = sourceTag;
-                document.getElementById('successInvoiceText').textContent = `Invoice #${invoiceId} • Paket ${selectedPackage.label}`;
-                document.getElementById('deliveredLicenseKey').textContent = deliveredKey;
-                lucide.createIcons();
-
-            } catch (err) {
-                document.getElementById('checkoutLoadingView').classList.add('hidden');
-                document.getElementById('checkoutBody').classList.remove('hidden');
-                showToast('Gagal: ' + err.message);
-            }
-        }
-
-        function copyLicenseKey() {
-            const code = document.getElementById('deliveredLicenseKey').textContent;
-            copyText(code);
-        }
-
-        function copyText(text) {
-            const el = document.createElement('input');
-            el.value = text;
-            document.body.appendChild(el);
-            el.select();
-            document.execCommand('copy');
-            document.body.removeChild(el);
-            showToast('Berhasil disalin: ' + text);
-        }
-
-        // ==================== SELF-SERVICE RESET KEY ====================
-        function openResetKeyModal(prefillKey = '') {
-            if (prefillKey) document.getElementById('resetKeyInput').value = prefillKey;
-            document.getElementById('resetResultBox').classList.add('hidden');
-            const modal = document.getElementById('resetKeyModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            lucide.createIcons();
-        }
-
-        function closeResetKeyModal() {
-            const modal = document.getElementById('resetKeyModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        async function submitResetKey(e) {
-            e.preventDefault();
-            const game = document.getElementById('resetGameSelect').value;
-            const keyVal = document.getElementById('resetKeyInput').value.trim();
-            const btn = document.getElementById('btnSubmitReset');
-            const resBox = document.getElementById('resetResultBox');
-
-            btn.disabled = true;
-            btn.textContent = 'MEMPROSES RESET...';
-
-            try {
-                const webhookUrl = state.apiConfig.appsScriptUrl.trim();
-                if (webhookUrl) {
-                    const res = await fetch(webhookUrl, {
-                        method: 'POST',
-                        body: JSON.stringify({
-                            action: 'reset_key',
-                            game,
-                            key: keyVal,
-                            username: keyVal
-                        })
-                    });
-                    const data = await res.json();
-                    resBox.textContent = 'Respons Server: ' + JSON.stringify(data.raw || data);
-                } else {
-                    await new Promise(r => setTimeout(r, 800));
-                    resBox.textContent = `Simulasi Berhasil: HWID untuk [${keyVal}] (${game.toUpperCase()}) telah direset! Silakan login kembali di perangkat baru.`;
-                }
-                resBox.classList.remove('hidden');
-            } catch (err) {
-                resBox.textContent = 'Error: ' + err.message;
-                resBox.classList.remove('hidden');
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = '<i data-lucide="refresh-cw" class="w-4 h-4"></i> RESET HWID SEKARANG';
-                lucide.createIcons();
-            }
-        }
-
-        // ==================== GOOGLE AUTH & ORDERS ====================
-        function openAuthModal() {
-            const modal = document.getElementById('authModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeAuthModal() {
-            const modal = document.getElementById('authModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function selectGoogleAccount(name, email, forceAdmin) {
-            const isAdmin = forceAdmin || email.toLowerCase() === (state.settings.adminEmail || '').toLowerCase();
-            state.currentUser = {
-                name,
-                email,
-                isAdmin,
-                avatar: `https://placehold.co/64x64/${isAdmin ? 'f59e0b/000000' : '2563eb/ffffff'}?text=${name[0].toUpperCase()}`
-            };
-            saveState();
-            applyAuthUI();
-            closeAuthModal();
-            showToast(`Berhasil masuk sebagai ${name}`);
-        }
-
-        function handleCustomGoogleEmail(e) {
-            e.preventDefault();
-            const email = document.getElementById('customGoogleEmail').value.trim();
-            if (!email) return;
-            const name = email.split('@')[0];
-            selectGoogleAccount(name.charAt(0).toUpperCase() + name.slice(1), email, false);
-        }
-
-        function handleLogout() {
-            state.currentUser = null;
-            saveState();
-            applyAuthUI();
-            switchView('store');
-            showToast('Berhasil keluar akun.');
-        }
-
-        function applyAuthUI() {
-            const loggedOut = document.getElementById('authLoggedOut');
-            const loggedIn = document.getElementById('authLoggedIn');
-            const adminBtn = document.getElementById('btnAdminToggle');
-
-            if (state.currentUser) {
-                loggedOut.classList.add('hidden');
-                loggedIn.classList.remove('hidden');
-                loggedIn.classList.add('flex');
-                document.getElementById('userAvatar').src = state.currentUser.avatar;
-                document.getElementById('userDisplayName').textContent = state.currentUser.name;
-                document.getElementById('dropdownName').textContent = state.currentUser.name;
-                document.getElementById('dropdownEmail').textContent = state.currentUser.email;
-
-                adminBtn.classList.remove('hidden');
-                adminBtn.classList.add('flex');
-                updateUserBadge();
-            } else {
-                loggedOut.classList.remove('hidden');
-                loggedIn.classList.add('hidden');
-                loggedIn.classList.remove('flex');
-                adminBtn.classList.add('hidden');
-                adminBtn.classList.remove('flex');
-            }
-        }
-
-        function toggleProfileDropdown() {
-            document.getElementById('profileDropdown').classList.toggle('hidden');
-        }
-
-        function updateUserBadge() {
-            const count = state.orders.length;
-            document.getElementById('userOrderBadge').textContent = count;
-        }
-
-        function openOrdersModal() {
-            const modal = document.getElementById('ordersModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-
-            const listEl = document.getElementById('userOrdersList');
-            if (state.orders.length === 0) {
-                listEl.innerHTML = `<div class="py-10 text-center text-xs text-slate-400">Belum ada pesanan. Silakan beli produk di katalog!</div>`;
-                return;
-            }
-
-            listEl.innerHTML = state.orders.map(o => `
-                <div class="p-3.5 rounded-2xl bg-navy-950 border border-navy-800 space-y-2">
-                    <div class="flex items-center justify-between">
-                        <span class="text-[10px] font-bold text-slate-400">#${o.invoice} • ${o.createdAt}</span>
-                        <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">${o.sourceTag}</span>
-                    </div>
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <h4 class="font-display font-bold text-sm text-white">${o.productName} (${o.duration})</h4>
-                            <p class="text-[11px] text-slate-400">${o.buyerEmail}</p>
-                        </div>
-                        <span class="text-xs font-extrabold text-electric-400">${formatIDR(o.price)}</span>
-                    </div>
-                    <div class="flex items-center justify-between gap-2 bg-navy-900 px-3 py-2 rounded-xl border border-navy-700">
-                        <code class="text-xs font-mono text-emerald-300 truncate">${o.licenseKey}</code>
-                        <div class="flex items-center gap-2 shrink-0">
-                            <button onclick="copyText('${o.licenseKey}')" class="text-[11px] font-bold text-electric-400 hover:underline">Salin</button>
-                            <button onclick="closeOrdersModal(); openResetKeyModal('${o.licenseKey}')" class="text-[11px] font-bold text-cyan-400 hover:underline">Reset</button>
-                        </div>
-                    </div>
+              <!-- Pilihan Durasi Bebas -->
+              <div>
+                <div class="text-[11px] font-semibold text-slate-300 mb-1.5">Pilih Durasi:</div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${variants.map(v => `
+                    <button type="button" onclick="selectVariant('${prod.id}', '${v.id}')"
+                      class="px-2.5 py-1.5 rounded-lg text-xs font-bold border transition ${
+                        v.id === activeVar.id
+                          ? "bg-electric-500 text-white border-electric-400"
+                          : "bg-navy-950 text-slate-300 border-navy-800 hover:border-navy-700"
+                      }">
+                      ${v.label}
+                    </button>
+                  `).join("")}
                 </div>
-            `).join('');
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-navy-800/80 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-[11px] text-slate-400">Harga (${activeVar.label})</div>
+                <div class="text-base font-extrabold text-white">${formatIDR(activeVar.price)}</div>
+              </div>
+              <button onclick="openCheckoutModal('${prod.id}', '${activeVar.id}')" ${stockCount <= 0 ? "disabled" : ""}
+                class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition ${
+                  stockCount > 0
+                    ? "bg-electric-500 hover:bg-electric-600 text-white shadow-lg shadow-electric-500/20"
+                    : "bg-navy-800 text-slate-500 cursor-not-allowed"
+                }">
+                ${stockCount > 0 ? "Beli Sekarang" : "Stok Habis"}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function selectVariant(prodId, varId) {
+      selectedVariantByProd[prodId] = varId;
+      renderProducts();
+    }
+
+    function openCheckoutModal(prodId, varId) {
+      const prod = state.products.find(p => p.id === prodId);
+      const variant = prod?.variants.find(v => v.id === varId);
+      if (!prod || !variant || !variant.keys.length) return;
+
+      pendingCheckout = { prodId, varId };
+      document.getElementById("checkoutSummary").innerHTML = `
+        <div class="font-bold text-white">${prod.name}</div>
+        <div class="text-xs text-slate-400">Durasi: <span class="text-slate-200 font-semibold">${variant.label}</span> • Kategori: ${prod.category}</div>
+        <div class="pt-2 mt-2 border-t border-navy-800 flex items-center justify-between">
+          <span class="text-xs text-slate-400">Total Bayar</span>
+          <span class="text-base font-extrabold text-electric-400">${formatIDR(variant.price)}</span>
+        </div>
+      `;
+      document.getElementById("checkoutModal").classList.remove("hidden");
+    }
+
+    function closeCheckoutModal() {
+      pendingCheckout = null;
+      document.getElementById("checkoutModal").classList.add("hidden");
+    }
+
+    function processCheckout() {
+      if (!pendingCheckout) return;
+      const prod = state.products.find(p => p.id === pendingCheckout.prodId);
+      const variant = prod?.variants.find(v => v.id === pendingCheckout.varId);
+      if (!prod || !variant || !variant.keys.length) {
+        showToast("Stok Habis", "Maaf, stok key untuk durasi ini baru saja habis.");
+        closeCheckoutModal();
+        renderProducts();
+        return;
+      }
+
+      const assignedKey = variant.keys.shift();
+      const method = document.getElementById("paymentMethod").value;
+      const order = {
+        id: "ORD-" + Date.now().toString().slice(-6),
+        productName: prod.name,
+        durationLabel: variant.label,
+        price: variant.price,
+        method,
+        key: assignedKey,
+        buyerEmail: state.user?.email || "guest@niellstore.local",
+        createdAt: new Date().toLocaleString("id-ID")
+      };
+
+      state.orders.unshift(order);
+      saveState();
+      closeCheckoutModal();
+      renderHeader();
+      renderProducts();
+      showToast("Pembelian Berhasil!", `Key ${assignedKey} masuk ke Pesanan Saya.`);
+      switchView("orders");
+    }
+
+    function renderOrders() {
+      const box = document.getElementById("ordersList");
+      if (!state.orders.length) {
+        box.innerHTML = `<div class="bg-navy-900 border border-navy-800 rounded-2xl p-8 text-center text-slate-400 text-sm">Belum ada pesanan. Silakan pilih produk di etalase.</div>`;
+        return;
+      }
+
+      box.innerHTML = state.orders.map(o => `
+        <div class="bg-navy-900 border border-navy-800 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-electric-400">${o.id}</span>
+              <span class="text-[11px] text-slate-400">• ${o.createdAt}</span>
+            </div>
+            <div class="text-base font-extrabold text-white">${o.productName} <span class="text-xs font-semibold text-slate-300">(${o.durationLabel})</span></div>
+            <div class="text-xs text-slate-400">Metode: ${o.method} • Total: <span class="text-white font-semibold">${formatIDR(o.price)}</span></div>
+          </div>
+          <div class="flex items-center gap-2 bg-navy-950 border border-navy-800 rounded-xl px-3.5 py-2.5">
+            <code class="text-xs sm:text-sm font-mono font-bold text-emerald-400 select-all">${o.key}</code>
+            <button onclick="copyText('${o.key}')" class="px-2.5 py-1 rounded-lg bg-electric-500/20 hover:bg-electric-500/30 text-electric-400 text-xs font-bold">
+              Salin
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function copyText(txt) {
+      navigator.clipboard?.writeText(txt);
+      showToast("Tersalin", `Key ${txt} berhasil disalin.`);
+    }
+
+    function setInfoTab(tab) {
+      activeInfoTab = tab;
+      document.querySelectorAll(".info-tab").forEach(btn => {
+        const active = btn.id === "tab-" + tab;
+        btn.className = active
+          ? "info-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-electric-500 text-white"
+          : "info-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 text-slate-300 border border-navy-800 hover:border-navy-700";
+      });
+
+      const wa = state.settings.waNumber;
+      const box = document.getElementById("infoBox");
+
+      if (tab === "howto") {
+        box.innerHTML = `
+          <h3 class="text-base font-bold text-white">Cara Beli di ${state.settings.storeName}</h3>
+          <ol class="list-decimal list-inside space-y-2 text-xs sm:text-sm text-slate-300">
+            <li>Pilih produk yang diinginkan pada katalog lalu klik pilihan <b>durasi</b> yang tersedia (misal: 1 Jam, 1 Hari, 7 Hari, 30 Hari).</li>
+            <li>Pastikan status stok tersedia, kemudian tekan tombol <b>Beli Sekarang</b>.</li>
+            <li>Pilih metode pembayaran di modal checkout lalu selesaikan pembayaran.</li>
+            <li>Key lisensi otomatis muncul di menu <b>Pesanan Saya</b> dan siap disalin/digunakan.</li>
+          </ol>
+        `;
+      } else if (tab === "faq") {
+        box.innerHTML = `
+          <h3 class="text-base font-bold text-white">Bantuan & Pertanyaan Umum (FAQ)</h3>
+          <div class="space-y-3 text-xs sm:text-sm">
+            <div>
+              <div class="font-bold text-electric-400">Apakah durasi setiap produk sama?</div>
+              <p class="text-slate-300">Tidak selalu. Durasi (jam, harian, mingguan, bulanan) disesuaikan dengan paket masing-masing produk di katalog.</p>
+            </div>
+            <div>
+              <div class="font-bold text-electric-400">Bagaimana jika stok key sedang kosong?</div>
+              <p class="text-slate-300">Jika stok habis, tombol beli akan terkunci. Kamu bisa menghubungi admin di WhatsApp <b>${wa}</b> untuk info restock.</p>
+            </div>
+            <div>
+              <div class="font-bold text-electric-400">Di mana melihat key setelah membeli?</div>
+              <p class="text-slate-300">Buka tab <b>Pesanan Saya</b> di bagian atas halaman, lalu klik tombol <b>Salin</b> di samping kode key.</p>
+            </div>
+          </div>
+        `;
+      } else {
+        box.innerHTML = `
+          <h3 class="text-base font-bold text-white">Syarat & Ketentuan</h3>
+          <ul class="list-disc list-inside space-y-2 text-xs sm:text-sm text-slate-300">
+            <li>Key lisensi yang sudah terkirim ke riwayat pesanan tidak dapat dikembalikan/refund kecuali terjadi kendala sistem dari pihak toko.</li>
+            <li>Gunakan lisensi sesuai aturan masing-masing aplikasi/layanan dan jaga kerahasiaan key yang sudah dibeli.</li>
+            <li>Untuk bantuan resmi, konfirmasi kendala, atau kerja sama reseller silakan hubungi WhatsApp Admin <b>${wa}</b>.</li>
+          </ul>
+        `;
+      }
+    }
+
+    // ADMIN FUNCTIONS
+    function setAdminTab(tab) {
+      ["products", "orders", "settings"].forEach(t => {
+        document.getElementById("adminPanel-" + t).classList.toggle("hidden", t !== tab);
+        const btn = document.getElementById("adminTab-" + t);
+        btn.className = t === tab
+          ? "admin-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-electric-500 text-white"
+          : "admin-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-850 text-slate-300 border border-navy-700";
+      });
+    }
+
+    function renderAdminAll() {
+      renderAdminProducts();
+      renderAdminOrders();
+      document.getElementById("cfgStoreName").value = state.settings.storeName;
+      document.getElementById("cfgWaNumber").value = state.settings.waNumber;
+      document.getElementById("cfgMarquee").value = state.settings.marquee;
+    }
+
+    function addDurationRow(vData = { label: "", price: "", keysText: "" }) {
+      const container = document.getElementById("durationRowsContainer");
+      const row = document.createElement("div");
+      row.className = "duration-row rounded-xl bg-navy-950 border border-navy-800 p-3 space-y-2.5";
+      row.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+          <div class="sm:col-span-5">
+            <label class="block text-[11px] text-slate-400 mb-0.5">Label Durasi</label>
+            <input type="text" class="dur-label w-full px-3 py-1.5 rounded-lg bg-navy-900 border border-navy-800 text-xs text-white"
+                   placeholder="Contoh: 1 Jam / 1 Hari / 30 Hari" value="${escapeAttr(vData.label)}" />
+          </div>
+          <div class="sm:col-span-5">
+            <label class="block text-[11px] text-slate-400 mb-0.5">Harga (Rp)</label>
+            <input type="number" class="dur-price w-full px-3 py-1.5 rounded-lg bg-navy-900 border border-navy-800 text-xs text-white"
+                   placeholder="25000" value="${vData.price || ""}" />
+          </div>
+          <div class="sm:col-span-2 flex sm:justify-end pt-4 sm:pt-4">
+            <button type="button" onclick="this.closest('.duration-row').remove()" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 text-xs font-bold">
+              Hapus
+            </button>
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] text-slate-400 mb-0.5">Stok Key Manual (1 baris = 1 key)</label>
+          <textarea rows="2" class="dur-keys w-full px-3 py-1.5 rounded-lg bg-navy-900 border border-navy-800 text-xs font-mono text-emerald-300"
+                    placeholder="KEY-001&#10;KEY-002">${vData.keysText || ""}</textarea>
+        </div>
+      `;
+      container.appendChild(row);
+    }
+
+    function escapeAttr(str) {
+      return String(str || "").replace(/"/g, "&quot;");
+    }
+
+    function resetProductForm() {
+      document.getElementById("editProductId").value = "";
+      document.getElementById("formProductTitle").textContent = "Tambah Produk Baru";
+      document.getElementById("prodName").value = "";
+      document.getElementById("prodCategory").value = "Android";
+      document.getElementById("prodDesc").value = "";
+      document.getElementById("prodImageUrl").value = "";
+      document.getElementById("prodImageFile").value = "";
+      setImagePreview("");
+      document.getElementById("durationRowsContainer").innerHTML = "";
+      addDurationRow({ label: "1 Hari", price: 25000, keysText: "" });
+    }
+
+    function setImagePreview(src) {
+      const img = document.getElementById("prodImagePreview");
+      const ph = document.getElementById("prodImagePlaceholder");
+      if (src) {
+        img.src = src;
+        img.classList.remove("hidden");
+        ph.classList.add("hidden");
+      } else {
+        img.src = "";
+        img.classList.add("hidden");
+        ph.classList.remove("hidden");
+      }
+    }
+
+    function handleImageUrlChange() {
+      const url = document.getElementById("prodImageUrl").value.trim();
+      setImagePreview(url);
+    }
+
+    function handleProductImageUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          const maxW = 600;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const compressed = canvas.toDataURL("image/jpeg", 0.78);
+          document.getElementById("prodImageUrl").value = compressed;
+          setImagePreview(compressed);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveProductFromAdmin() {
+      const name = document.getElementById("prodName").value.trim();
+      const category = document.getElementById("prodCategory").value.trim() || "Umum";
+      const desc = document.getElementById("prodDesc").value.trim();
+      const image = document.getElementById("prodImageUrl").value.trim();
+      const editId = document.getElementById("editProductId").value;
+
+      if (!name) {
+        showToast("Nama Kosong", "Isi nama produk terlebih dahulu.");
+        return;
+      }
+
+      const rows = [...document.querySelectorAll("#durationRowsContainer .duration-row")];
+      const variants = rows.map((r, idx) => {
+        const label = r.querySelector(".dur-label").value.trim() || "1 Hari";
+        const price = Number(r.querySelector(".dur-price").value) || 0;
+        const keys = r.querySelector(".dur-keys").value
+          .split(/\r?\n/)
+          .map(k => k.trim())
+          .filter(Boolean);
+        return { id: "var-" + Date.now() + "-" + idx, label, price, keys };
+      });
+
+      if (!variants.length) {
+        showToast("Durasi Kosong", "Tambahkan minimal 1 paket durasi.");
+        return;
+      }
+
+      if (editId) {
+        const idx = state.products.findIndex(p => p.id === editId);
+        if (idx > -1) {
+          state.products[idx] = { ...state.products[idx], name, category, desc, image, variants };
         }
-
-        function closeOrdersModal() {
-            const modal = document.getElementById('ordersModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        // ==================== ADMIN PANEL LOGIC ====================
-        function enableAdminDemo() {
-            if (!state.currentUser) {
-                selectGoogleAccount('Niell Admin', 'admin@niellstore.com', true);
-            }
-            switchView('admin');
-        }
-
-        function toggleAdminView() {
-            const isAdminOpen = !document.getElementById('adminView').classList.contains('hidden');
-            switchView(isAdminOpen ? 'store' : 'admin');
-        }
-
-        function switchView(view) {
-            const storeView = document.getElementById('storeView');
-            const adminView = document.getElementById('adminView');
-            const label = document.getElementById('adminBtnLabel');
-
-            if (view === 'admin') {
-                storeView.classList.add('hidden');
-                adminView.classList.remove('hidden');
-                if (label) label.textContent = 'Lihat Toko';
-                renderAdminPanel();
-            } else {
-                adminView.classList.add('hidden');
-                storeView.classList.remove('hidden');
-                if (label) label.textContent = 'Panel Admin';
-                renderProductGrid();
-            }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function switchAdminTab(tab) {
-            ['api', 'products', 'orders', 'settings'].forEach(t => {
-                document.getElementById(`adminPanel-${t}`).classList.add('hidden');
-                document.getElementById(`tab-${t}`).className = 'admin-tab px-4 py-2 rounded-xl bg-navy-900 text-slate-300 border border-navy-700 text-xs font-bold flex items-center gap-2 shrink-0';
-            });
-            document.getElementById(`adminPanel-${tab}`).classList.remove('hidden');
-            document.getElementById(`tab-${tab}`).className = 'admin-tab px-4 py-2 rounded-xl bg-electric-600 text-white text-xs font-bold flex items-center gap-2 shrink-0';
-        }
-
-        function renderAdminPanel() {
-            document.getElementById('appsScriptUrlInput').value = state.apiConfig.appsScriptUrl || '';
-            document.getElementById('apiDemoModeToggle').checked = state.apiConfig.demoSimulation;
-
-            // Products Table
-            const prodBody = document.getElementById('adminProductTableBody');
-            prodBody.innerHTML = state.products.map(p => `
-                <tr class="hover:bg-navy-800/40">
-                    <td class="py-3 px-4 font-bold text-white">${p.name}</td>
-                    <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-navy-800 text-electric-400 text-[10px] font-bold">${p.category}</span></td>
-                    <td class="py-3 px-4">
-                        <span class="px-2 py-0.5 rounded-full ${p.mode === 'AUTO_API' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'} text-[10px] font-bold">
-                            ${p.mode === 'AUTO_API' ? 'Auto API Drip' : 'Stok Manual (' + (p.manualKeys?.length || 0) + ')'}
-                        </span>
-                    </td>
-                    <td class="py-3 px-4 font-mono text-cyan-300">
-                        ${p.mode === 'AUTO_API' ? `1D:#${p.variants?.['1 Hari'] || '-'} | 7D:#${p.variants?.['7 Hari'] || '-'} | 30D:#${p.variants?.['30 Hari'] || '-'}` : '-'}
-                    </td>
-                    <td class="py-3 px-4 text-slate-300">${formatIDR(p.price)}</td>
-                    <td class="py-3 px-4 text-right space-x-1">
-                        <button onclick="openProductFormModal('${p.id}')" class="px-2.5 py-1 rounded-lg bg-electric-600/20 text-electric-400 hover:bg-electric-600 hover:text-white font-semibold">Edit</button>
-                        <button onclick="deleteProduct('${p.id}')" class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-400 hover:bg-rose-500 hover:text-white font-semibold">Hapus</button>
-                    </td>
-                </tr>
-            `).join('');
-
-            // Orders Table
-            const ordersBody = document.getElementById('adminOrdersTableBody');
-            if (state.orders.length === 0) {
-                ordersBody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-500">Belum ada transaksi.</td></tr>`;
-            } else {
-                ordersBody.innerHTML = state.orders.map(o => `
-                    <tr class="hover:bg-navy-800/40">
-                        <td class="py-3 px-4 font-bold text-white">#${o.invoice}</td>
-                        <td class="py-3 px-4 text-slate-300">${o.buyerEmail}</td>
-                        <td class="py-3 px-4 text-white">${o.productName} (${o.duration})</td>
-                        <td class="py-3 px-4 font-bold text-emerald-400">${formatIDR(o.price)}</td>
-                        <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-navy-800 text-cyan-300 text-[10px] font-bold">${o.sourceTag}</span></td>
-                        <td class="py-3 px-4 font-mono text-xs text-electric-300">${o.licenseKey}</td>
-                    </tr>
-                `).join('');
-            }
-            lucide.createIcons();
-        }
-
-        function saveApiConfig() {
-            state.apiConfig.appsScriptUrl = document.getElementById('appsScriptUrlInput').value.trim();
-            saveState();
-            showToast('URL Google Apps Script berhasil disimpan!');
-        }
-
-        function toggleApiDemoMode() {
-            state.apiConfig.demoSimulation = document.getElementById('apiDemoModeToggle').checked;
-            saveState();
-            showToast(state.apiConfig.demoSimulation ? 'Mode Simulasi API diaktifkan' : 'Mode Simulasi API dimatikan');
-        }
-
-        async function testDripApiConnection() {
-            const url = document.getElementById('appsScriptUrlInput').value.trim();
-            const outBox = document.getElementById('apiTestOutputBox');
-            const outText = document.getElementById('apiTestOutputText');
-            const btn = document.getElementById('btnTestDripApi');
-
-            if (!url) {
-                showToast('Masukkan URL Google Apps Script terlebih dahulu!');
-                return;
-            }
-
-            btn.disabled = true;
-            btn.textContent = 'MENGHUBUNGI SERVER...';
-            outBox.classList.remove('hidden');
-            outText.textContent = 'Mengambil saldo & daftar variant_id dari dripclientofficial.shop...';
-
-            try {
-                const res = await fetch(url, {
-                    method: 'POST',
-                    body: JSON.stringify({ action: 'get_info' })
-                });
-                const json = await res.json();
-                outText.textContent = JSON.stringify(json, null, 2);
-                showToast('Koneksi ke Drip API berhasil!');
-            } catch (err) {
-                outText.textContent = 'Gagal terhubung: ' + err.message + '\nPastikan Google Apps Script sudah di-Deploy sebagai Web App dengan akses "Anyone".';
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = '<i data-lucide="activity" class="w-4 h-4"></i> Test Koneksi & Cek Saldo / Variant ID Drip';
-                lucide.createIcons();
-            }
-        }
-
-        // Product Add/Edit Modal
-        function toggleProductModeFields() {
-            const mode = document.getElementById('prodModeInput').value;
-            if (mode === 'AUTO_API') {
-                document.getElementById('autoApiFields').classList.remove('hidden');
-                document.getElementById('manualStockFields').classList.add('hidden');
-            } else {
-                document.getElementById('autoApiFields').classList.add('hidden');
-                document.getElementById('manualStockFields').classList.remove('hidden');
-            }
-        }
-
-        function openProductFormModal(productId = null) {
-            const modal = document.getElementById('productFormModal');
-            if (productId) {
-                const p = state.products.find(x => x.id === productId);
-                document.getElementById('editProductId').value = p.id;
-                document.getElementById('prodNameInput').value = p.name;
-                document.getElementById('prodCategoryInput').value = p.category;
-                document.getElementById('prodPriceInput').value = p.price;
-                document.getElementById('prodModeInput').value = p.mode || 'AUTO_API';
-                document.getElementById('var1dInput').value = p.variants?.['1 Hari'] || '1';
-                document.getElementById('var7dInput').value = p.variants?.['7 Hari'] || '2';
-                document.getElementById('var30dInput').value = p.variants?.['30 Hari'] || '3';
-                document.getElementById('manualKeysInput').value = (p.manualKeys || []).join(', ');
-                document.getElementById('prodDescInput').value = p.desc || '';
-            } else {
-                document.getElementById('editProductId').value = '';
-                document.getElementById('prodNameInput').value = '';
-                document.getElementById('prodPriceInput').value = '25000';
-                document.getElementById('prodModeInput').value = 'AUTO_API';
-                document.getElementById('var1dInput').value = '1';
-                document.getElementById('var7dInput').value = '2';
-                document.getElementById('var30dInput').value = '3';
-                document.getElementById('manualKeysInput').value = '';
-                document.getElementById('prodDescInput').value = 'Fitur VIP lengkap, pengiriman lisensi otomatis 24 jam.';
-            }
-            toggleProductModeFields();
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeProductFormModal() {
-            const modal = document.getElementById('productFormModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function saveProductForm(e) {
-            e.preventDefault();
-            const editId = document.getElementById('editProductId').value;
-            const mode = document.getElementById('prodModeInput').value;
-            const manualKeys = document.getElementById('manualKeysInput').value
-                .split(',')
-                .map(k => k.trim())
-                .filter(Boolean);
-
-            const obj = {
-                id: editId || 'p-' + Date.now(),
-                name: document.getElementById('prodNameInput').value.trim().toUpperCase(),
-                category: document.getElementById('prodCategoryInput').value,
-                price: Number(document.getElementById('prodPriceInput').value),
-                sold: editId ? (state.products.find(x => x.id === editId)?.sold || 100) : 50,
-                mode,
-                variants: {
-                    '1 Hari': document.getElementById('var1dInput').value.trim() || '1',
-                    '7 Hari': document.getElementById('var7dInput').value.trim() || '2',
-                    '30 Hari': document.getElementById('var30dInput').value.trim() || '3'
-                },
-                manualKeys,
-                theme: 'blue',
-                desc: document.getElementById('prodDescInput').value.trim()
-            };
-
-            if (editId) {
-                const idx = state.products.findIndex(x => x.id === editId);
-                if (idx !== -1) state.products[idx] = obj;
-            } else {
-                state.products.unshift(obj);
-            }
-
-            saveState();
-            closeProductFormModal();
-            renderAdminPanel();
-            renderProductGrid();
-            showToast('Produk berhasil disimpan!');
-        }
-
-        function deleteProduct(id) {
-            state.products = state.products.filter(p => p.id !== id);
-            saveState();
-            renderAdminPanel();
-            renderProductGrid();
-            showToast('Produk dihapus.');
-        }
-
-        function saveStoreSettings() {
-            const brand = document.getElementById('settingBrandName').value.trim() || 'NIELLSTORE';
-            const marquee = document.getElementById('settingMarqueeText').value.trim();
-            const adminEmail = document.getElementById('settingAdminEmail').value.trim();
-
-            state.settings = { brandName: brand, marqueeText: marquee, adminEmail };
-            saveState();
-            applyStoreSettings();
-            showToast('Pengaturan toko disimpan!');
-        }
-
-        function applyStoreSettings() {
-            const s = state.settings;
-            document.getElementById('headerBrandName').innerHTML = `${s.brandName.slice(0, 5)}<span class="text-electric-500">${s.brandName.slice(5)}</span>`;
-            document.getElementById('marqueeTextDisplay').textContent = s.marqueeText;
-            document.getElementById('settingBrandName').value = s.brandName;
-            document.getElementById('settingMarqueeText').value = s.marqueeText;
-            document.getElementById('settingAdminEmail').value = s.adminEmail;
-        }
-
-        // Download Full HTML Helper
-        function downloadFullHtml() {
-            const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-            const blob = new Blob([htmlContent], { type: 'text/html' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'index.html';
-            a.click();
-            URL.revokeObjectURL(url);
-            showToast('File index.html berhasil diunduh!');
-        }
-
-        function showToast(msg) {
-            const el = document.getElementById('systemToast');
-            el.textContent = msg;
-            el.classList.remove('hidden');
-            setTimeout(() => el.classList.add('hidden'), 3400);
-        }
-
-        // Init App
-        window.addEventListener('DOMContentLoaded', () => {
-            applyStoreSettings();
-            applyAuthUI();
-            renderProductGrid();
-            lucide.createIcons();
+        showToast("Produk Diperbarui", `${name} berhasil disimpan.`);
+      } else {
+        state.products.unshift({
+          id: "prod-" + Date.now(),
+          name,
+          category,
+          desc,
+          image,
+          variants
         });
-    </script>
+        showToast("Produk Ditambahkan", `${name} siap dijual.`);
+      }
+
+      saveState();
+      renderCategories();
+      renderProducts();
+      renderAdminProducts();
+      resetProductForm();
+    }
+
+    function editProductInAdmin(id) {
+      const prod = state.products.find(p => p.id === id);
+      if (!prod) return;
+
+      document.getElementById("editProductId").value = prod.id;
+      document.getElementById("formProductTitle").textContent = "Edit Produk: " + prod.name;
+      document.getElementById("prodName").value = prod.name;
+      document.getElementById("prodCategory").value = prod.category || "";
+      document.getElementById("prodDesc").value = prod.desc || "";
+      document.getElementById("prodImageUrl").value = prod.image || "";
+      setImagePreview(prod.image || "");
+
+      const container = document.getElementById("durationRowsContainer");
+      container.innerHTML = "";
+      (prod.variants || []).forEach(v => {
+        addDurationRow({
+          label: v.label,
+          price: v.price,
+          keysText: (v.keys || []).join("\n")
+        });
+      });
+      setAdminTab("products");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function deleteProductInAdmin(id) {
+      state.products = state.products.filter(p => p.id !== id);
+      saveState();
+      renderCategories();
+      renderProducts();
+      renderAdminProducts();
+      showToast("Produk Dihapus", "Produk telah dihapus dari toko.");
+    }
+
+    function renderAdminProducts() {
+      document.getElementById("adminProdCount").textContent = state.products.length;
+      const list = document.getElementById("adminProductList");
+      list.innerHTML = state.products.map(p => {
+        const totalKeys = (p.variants || []).reduce((acc, v) => acc + (v.keys || []).length, 0);
+        const durSummary = (p.variants || []).map(v => `${v.label} (${(v.keys || []).length})`).join(" • ");
+        return `
+          <div class="rounded-xl bg-navy-950 border border-navy-800 p-3.5 space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="text-sm font-bold text-white">${p.name}</div>
+                <div class="text-[11px] text-electric-400">${p.category} • Total Stok: ${totalKeys} key</div>
+              </div>
+              <div class="flex gap-1.5">
+                <button onclick="editProductInAdmin('${p.id}')" class="px-2.5 py-1 rounded-lg bg-navy-800 hover:bg-navy-700 text-xs font-semibold text-white">Edit</button>
+                <button onclick="deleteProductInAdmin('${p.id}')" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-xs font-semibold text-rose-400">Hapus</button>
+              </div>
+            </div>
+            <div class="text-[11px] text-slate-400">${durSummary}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderAdminOrders() {
+      const list = document.getElementById("adminOrdersList");
+      if (!state.orders.length) {
+        list.innerHTML = `<div class="text-sm text-slate-400">Belum ada transaksi masuk.</div>`;
+        return;
+      }
+      list.innerHTML = state.orders.map(o => `
+        <div class="rounded-xl bg-navy-950 border border-navy-800 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+          <div>
+            <span class="font-bold text-electric-400">${o.id}</span> • <span class="text-white font-bold">${o.productName} (${o.durationLabel})</span> • ${formatIDR(o.price)}
+            <div class="text-slate-400 mt-0.5">${o.createdAt} • ${o.method}</div>
+          </div>
+          <code class="font-mono text-emerald-400 bg-navy-900 px-3 py-1.5 rounded-lg border border-navy-800">${o.key}</code>
+        </div>
+      `).join("");
+    }
+
+    function saveStoreSettings() {
+      state.settings.storeName = document.getElementById("cfgStoreName").value.trim() || "Niellstore";
+      state.settings.waNumber = document.getElementById("cfgWaNumber").value.trim() || "085194336082";
+      state.settings.marquee = document.getElementById("cfgMarquee").value.trim() || DEFAULT_DATA.settings.marquee;
+      saveState();
+      renderHeader();
+      setInfoTab(activeInfoTab);
+      showToast("Pengaturan Tersimpan", "Nama toko, nomor admin, dan pengumuman diperbarui.");
+    }
+
+    // Init
+    renderHeader();
+    renderBanner();
+    renderCategories();
+    renderProducts();
+    setInfoTab("howto");
+    resetProductForm();
+  </script>
 </body>
 </html>
